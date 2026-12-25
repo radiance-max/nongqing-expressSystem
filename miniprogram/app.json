@@ -1,0 +1,49 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/weather/weather",
+    "pages/decision/decision",
+    "pages/poster/poster"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#1b5e2a",
+    "navigationBarTitleText": "农讯智绘",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#eef1f5",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#1b5e2a",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "iconPath": "images/home.png",
+        "selectedIconPath": "images/home_hl.png",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/weather/weather",
+        "iconPath": "images/weather.png",
+        "selectedIconPath": "images/weather_hl.png",
+        "text": "天气"
+      },
+      {
+        "pagePath": "pages/decision/decision",
+        "iconPath": "images/decision.png",
+        "selectedIconPath": "images/decision_hl.png",
+        "text": "决策"
+      },
+      {
+        "pagePath": "pages/poster/poster",
+        "iconPath": "images/poster.png",
+        "selectedIconPath": "images/poster_hl.png",
+        "text": "海报"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

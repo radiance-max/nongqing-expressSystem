@@ -1,0 +1,68 @@
+<!-- 海报生成页 -->
+<view class="page">
+  <!-- 海报类型选择 -->
+  <view class="poster-types">
+    <view class="pt-item {{posterType === 'weather' ? 'active' : ''}}" bindtap="selectType" data-type="weather">
+      <text class="pt-icon">🌤️</text>
+      <text class="pt-label">天气海报</text>
+    </view>
+    <view class="pt-item {{posterType === 'warning' ? 'active' : ''}}" bindtap="selectType" data-type="warning">
+      <text class="pt-icon">⚠️</text>
+      <text class="pt-label">预警海报</text>
+    </view>
+    <view class="pt-item {{posterType === 'policy' ? 'active' : ''}}" bindtap="selectType" data-type="policy">
+      <text class="pt-icon">📄</text>
+      <text class="pt-label">政策海报</text>
+    </view>
+    <view class="pt-item {{posterType === 'tech' ? 'active' : ''}}" bindtap="selectType" data-type="tech">
+      <text class="pt-icon">🌾</text>
+      <text class="pt-label">指导海报</text>
+    </view>
+  </view>
+
+  <!-- 生成按钮 -->
+  <view class="generate-area">
+    <button class="btn-primary" bindtap="generatePoster" disabled="{{generating}}">
+      <text wx:if="{{generating}}">⏳ 正在生成...</text>
+      <text wx:else>🎨 生成 {{typeLabel}}海报</text>
+    </button>
+  </view>
+
+  <!-- 预览区域 -->
+  <view class="preview-area" wx:if="{{posterUrl}}">
+    <image class="preview-img" src="{{posterUrl}}" mode="widthFix" wx:if="{{!loadError}}" binderror="onImageError"></image>
+    <view class="empty-state" wx:if="{{loadError}}">
+      <view class="icon">❌</view>
+      <view class="text">图片加载失败</view>
+      <view class="text" style="font-size:11px;color:#ccc;margin-top:4px;">{{errorMsg || '请检查服务器连接'}}</view>
+      <button class="btn-sm" style="margin-top:12px;" bindtap="generatePoster">🔄 重新生成</button>
+    </view>
+    <view class="preview-actions" wx:if="{{!loadError}}">
+      <button class="btn-sm" bindtap="previewFull">🖼️ 查看大图</button>
+      <button class="btn-sm" style="background:linear-gradient(135deg,#e74c3c,#c0392b);" bindtap="savePoster">💾 保存图片</button>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <view class="icon">🖼️</view>
+    <view class="text">选择上方类型，生成海报</view>
+    <view class="text" style="font-size:11px;color:#ccc;margin-top:6px;">手机竖版 · 适合微信分享</view>
+  </view>
+
+  <!-- 历史记录 -->
+  <view class="card history-section" wx:if="{{history.length}}" style="margin-bottom:30px;">
+    <view class="card-title">📋 最近生成</view>
+    <scroll-view class="history-scroll" scroll-x>
+      <image class="history-item" wx:for="{{history}}" wx:key="url" src="{{item}}" mode="aspectFill" bindtap="previewImage" data-url="{{item}}"></image>
+    </scroll-view>
+  </view>
+
+  <!-- 生成中遮罩 -->
+  <view class="generating-overlay" wx:if="{{generating}}">
+    <view class="generating-card">
+      <view class="loading-spinner" style="margin:0 auto 10px;"></view>
+      <text class="gen-text">AI 正在绘制 {{typeLabel}}海报...</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,9 @@
+{
+  "rules": [
+    {
+      "action": "disallow",
+      "page": "*"
+    }
+  ],
+  "description": "禁止所有爬虫抓取"
+}

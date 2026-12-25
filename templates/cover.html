@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>农讯智绘 · 智慧农业信息服务平台</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        /* ===== 轮播动画 ===== */
+        @keyframes zoomIn {
+            0%   { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        @keyframes carouselFade {
+            0%   { opacity: 0; }
+            8%   { opacity: 1; }
+            25%  { opacity: 1; }
+            33%  { opacity: 0; }
+            100% { opacity: 0; }
+        }
+        @keyframes floatCloud {
+            0%   { transform: translateX(-120px) translateY(0); opacity: 0; }
+            10%  { opacity: 0.45; }
+            90%  { opacity: 0.45; }
+            100% { transform: translateX(calc(100vw + 120px)) translateY(-30px); opacity: 0; }
+        }
+        @keyframes floatCloud2 {
+            0%   { transform: translateX(-180px) translateY(0); opacity: 0; }
+            15%  { opacity: 0.25; }
+            85%  { opacity: 0.25; }
+            100% { transform: translateX(calc(100vw + 180px)) translateY(20px); opacity: 0; }
+        }
+        @keyframes driftLeaf {
+            0%   { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+            10%  { opacity: 0.4; }
+            90%  { opacity: 0.3; }
+            100% { transform: translate(130px, -200px) rotate(400deg); opacity: 0; }
+        }
+        @keyframes driftLeaf2 {
+            0%   { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+            15%  { opacity: 0.35; }
+            85%  { opacity: 0.35; }
+            100% { transform: translate(-110px, -220px) rotate(-360deg); opacity: 0; }
+        }
+        @keyframes growBar {
+            0%   { width: 0; }
+            100% { width: 100%; }
+        }
+        @keyframes fadeUp {
+            0%   { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            0%   { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(46, 125, 50, 0.3); }
+            50%      { box-shadow: 0 0 45px rgba(46, 125, 50, 0.6); }
+        }
+        @keyframes shimmer {
+            0%   { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        @keyframes seedGrow {
+            0%   { transform: scale(0.3); opacity: 0; }
+            50%  { opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes floatBadge {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-6px); }
+        }
+        @keyframes floatUp {
+            0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+            10%  { opacity: 1; }
+            90%  { opacity: 0.6; }
+            100% { transform: translateY(-20vh) scale(1); opacity: 0; }
+        }
+        @keyframes dotActive {
+            0%   { transform: scale(1); background: rgba(255,255,255,0.35); }
+            100% { transform: scale(1.3); background: #81c784; }
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            background: #0a3d1a;
+        }
+
+        /* ============================================================
+                  🖼️ 轮播背景
+                  使用方法：将 COVER_IMAGE_1~4 替换为你自己的图片路径
+                  ============================================================ */
+        .carousel {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+        }
+        .carousel .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            animation: carouselFade 20s ease-in-out infinite;
+            background-size: cover;
+            background-position: center;
+        }
+        /* --- >>> 把你自己的 4 张图片放入 static/cover/ 目录 <<< ---
+         * 命名建议：cover-1.jpg, cover-2.jpg, cover-3.jpg, cover-4.jpg
+         * 支持: jpg, png, webp
+         * ──────────────────────────────────────────────────────── */
+        .carousel .slide-1 {
+            background-image: url('/static/cover/cover-1.png');
+            animation-delay: 0s;
+        }
+        .carousel .slide-2 {
+            background-image: url('/static/cover/cover-2.png');
+            animation-delay: 5s;
+        }
+        .carousel .slide-3 {
+            background-image: url('/static/cover/cover-3.png');
+            animation-delay: 10s;
+        }
+        .carousel .slide-4 {
+            background-image: url('/static/cover/cover-4.png');
+            animation-delay: 15s;
+        }
+        /* --- 每张图片加入 zoom 缓动 --- */
+        .carousel .slide::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            animation: zoomIn 20s ease-in-out infinite;
+            background-size: cover;
+            background-position: center;
+            background-image: inherit;
+        }
+        .carousel .slide-1::after { animation-delay: 0s; }
+        .carousel .slide-2::after { animation-delay: 5s; }
+        .carousel .slide-3::after { animation-delay: 10s; }
+        .carousel .slide-4::after { animation-delay: 15s; }
+
+        /* ===== 图片遮罩（确保文字可读） ===== */
+        .carousel .slide::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background: linear-gradient(
+                135deg,
+                rgba(0, 20, 8, 0.82) 0%,
+                rgba(0, 20, 8, 0.65) 50%,
+                rgba(0, 20, 8, 0.85) 100%
+            );
+        }
+
+        /* ===== 导航点 ===== */
+        .carousel-dots {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            display: flex;
+            gap: 12px;
+        }
+        .carousel-dots .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.25);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+        .carousel-dots .dot.active {
+            background: #81c784;
+            transform: scale(1.3);
+            box-shadow: 0 0 12px rgba(129, 199, 132, 0.5);
+        }
+        .carousel-dots .dot:hover {
+            background: rgba(255,255,255,0.5);
+            transform: scale(1.2);
+        }
+
+        /* ===== 浮动粒子层 ===== */
+        .particle-field {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 3;
+        }
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+        }
+
+        /* ===== 浮动云朵 ===== */
+        .cloud {
+            position: fixed;
+            font-size: 70px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 3;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+        .cloud-1 { top: 5%; animation: floatCloud 25s ease-in-out infinite; }
+        .cloud-2 { top: 16%; animation: floatCloud2 30s ease-in-out infinite 8s; font-size: 55px; }
+        .cloud-3 { top: 8%; animation: floatCloud 38s ease-in-out infinite 16s; font-size: 45px; opacity: 0.15; }
+
+        /* ===== 飘落的叶子 ===== */
+        .leaf {
+            position: fixed;
+            font-size: 26px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 3;
+            filter: drop-shadow(0 2px 8px rgba(0,0,0,0.2));
+        }
+        .leaf-1 { top: 15%; left: 8%;  animation: driftLeaf 10s ease-in-out infinite 2s; }
+        .leaf-2 { top: 40%; right: 10%; animation: driftLeaf2 11s ease-in-out infinite 5s; }
+        .leaf-3 { top: 55%; left: 4%;  animation: driftLeaf 12s ease-in-out infinite 9s; font-size: 20px; }
+        .leaf-4 { top: 28%; right: 28%; animation: driftLeaf2 8s ease-in-out infinite 3s; font-size: 22px; }
+
+        /* ===== 主容器 ===== */
+        .cover-container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 40px 30px;
+            max-width: 720px;
+            width: 90%;
+            background: rgba(0,0,0,0.08);
+            backdrop-filter: blur(2px);
+            border-radius: 28px;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+
+        /* ===== 顶部图标动画 ===== */
+        .icon-row {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 26px;
+            opacity: 0;
+            animation: fadeUp 0.8s ease-out 0.3s forwards;
+        }
+        .icon-row .icon-item {
+            font-size: 30px;
+            animation: floatBadge 3s ease-in-out infinite;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 16px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .icon-row .icon-item:nth-child(2) { animation-delay: 0.3s; }
+        .icon-row .icon-item:nth-child(3) { animation-delay: 0.6s; }
+        .icon-row .icon-item:nth-child(4) { animation-delay: 0.9s; }
+        .icon-row .icon-item:nth-child(5) { animation-delay: 1.2s; }
+
+        /* ===== 主标题 ===== */
+        .main-title {
+            font-size: clamp(40px, 7.5vw, 64px);
+            font-weight: 800;
+            color: white;
+            letter-spacing: 8px;
+            text-shadow: 0 4px 40px rgba(0,0,0,0.5), 0 2px 8px rgba(0,0,0,0.3);
+            opacity: 0;
+            animation: fadeUp 0.9s ease-out 0.5s forwards;
+            line-height: 1.15;
+        }
+        .main-title .highlight {
+            background: linear-gradient(135deg, #c8e6c9, #a5d6a7, #81c784, #66bb6a);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 6s ease-in-out infinite;
+        }
+
+        .sub-title {
+            font-size: clamp(13px, 2vw, 18px);
+            color: rgba(255,255,255,0.85);
+            margin-top: 10px;
+            letter-spacing: 5px;
+            font-weight: 300;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+            opacity: 0;
+            animation: fadeUp 0.8s ease-out 0.8s forwards;
+        }
+
+        /* ===== 分隔装饰线 ===== */
+        .divider {
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(129, 199, 132, 0.5), transparent);
+            margin: 22px auto;
+            border-radius: 2px;
+            animation: growBar 1.2s ease-out 1.1s forwards;
+        }
+
+        /* ===== 特色标签 ===== */
+        .feature-tags {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+            opacity: 0;
+            animation: fadeIn 0.6s ease-out 1.5s forwards;
+        }
+        .feature-tags .tag {
+            padding: 5px 16px;
+            border-radius: 18px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.95);
+            background: rgba(0,0,0,0.25);
+            border: 1px solid rgba(255,255,255,0.15);
+            backdrop-filter: blur(6px);
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+        .feature-tags .tag:hover {
+            background: rgba(255,255,255,0.14);
+            transform: translateY(-2px);
+        }
+
+        /* ===== 进入按钮 ===== */
+        .enter-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 52px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            font-family: inherit;
+            color: #1a5c2e;
+            background: linear-gradient(135deg, #c8e6c9, #a5d6a7, #81c784);
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            letter-spacing: 3px;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeUp 0.7s ease-out 1.8s forwards;
+        }
+        .enter-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+        .enter-btn::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 52px;
+            background: linear-gradient(135deg, transparent, rgba(129,199,132,0.3), transparent);
+            z-index: -1;
+            filter: blur(8px);
+        }
+        .enter-btn:hover {
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 12px 45px rgba(46, 125, 50, 0.5);
+        }
+        .enter-btn:active {
+            transform: translateY(0) scale(0.97);
+        }
+        .enter-btn .arrow {
+            display: inline-block;
+            transition: transform 0.3s;
+            font-size: 20px;
+        }
+        .enter-btn:hover .arrow {
+            transform: translateX(5px);
+        }
+
+        /* ===== 底部信息 ===== */
+        .footer-info {
+            margin-top: 38px;
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out 2.2s forwards;
+        }
+        .footer-info .time-display {
+            font-size: 13px;
+            color: rgba(255,255,255,0.4);
+            letter-spacing: 2px;
+            margin-bottom: 3px;
+        }
+        .footer-info .version {
+            font-size: 11px;
+            color: rgba(255,255,255,0.2);
+            letter-spacing: 1px;
+        }
+
+        /* ===== 种子生长装饰 ===== */
+        .seed-decoration {
+            position: fixed;
+            left: 5%;
+            bottom: 6%;
+            z-index: 5;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 2.5s forwards;
+        }
+        .seed-decoration .seed-icon {
+            font-size: 24px;
+            animation: seedGrow 3s ease-out 3s forwards;
+            display: block;
+            transform-origin: bottom center;
+        }
+        .harvest-decoration {
+            position: fixed;
+            right: 5%;
+            bottom: 6%;
+            z-index: 5;
+            font-size: 20px;
+            color: rgba(255,255,255,0.1);
+            opacity: 0;
+            animation: fadeIn 1s ease-out 2.8s forwards;
+            letter-spacing: 4px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 600px) {
+            .cover-container { padding: 28px 14px; }
+            .icon-row { gap: 10px; margin-bottom: 20px; }
+            .icon-row .icon-item { width: 44px; height: 44px; font-size: 22px; }
+            .enter-btn { padding: 13px 30px; font-size: 15px; }
+            .cloud { display: none; }
+            .harvest-decoration { display: none; }
+            .seed-decoration { display: none; }
+            .leaf-3, .leaf-4 { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+          🖼️ 四张轮播背景图
+          替换方法：找到下面的 .slide-1 ~ .slide-4，
+          把 url('...') 里的链接换成你自己的图片路径即可。
+
+          可以是本地图片，例如：
+            background-image: url('/static/my_images/farm1.jpg');
+          也可以是网络图片。
+          ============================================================ -->
+    <div class="carousel" id="carousel">
+        <div class="slide slide-1"></div>
+        <div class="slide slide-2"></div>
+        <div class="slide slide-3"></div>
+        <div class="slide slide-4"></div>
+    </div>
+
+    <!-- ===== 导航点 ===== -->
+    <div class="carousel-dots" id="carouselDots">
+        <span class="dot active" data-index="0"></span>
+        <span class="dot" data-index="1"></span>
+        <span class="dot" data-index="2"></span>
+        <span class="dot" data-index="3"></span>
+    </div>
+
+    <!-- ===== 浮动粒子 ===== -->
+    <div class="particle-field" id="particles"></div>
+
+    <!-- ===== 浮动云朵 ===== -->
+    <div class="cloud cloud-1">☁️</div>
+    <div class="cloud cloud-2">☁️</div>
+    <div class="cloud cloud-3">⛅</div>
+
+    <!-- ===== 飘落的叶子 ===== -->
+    <span class="leaf leaf-1">🍃</span>
+    <span class="leaf leaf-2">🌿</span>
+    <span class="leaf leaf-3">🍂</span>
+    <span class="leaf leaf-4">🌾</span>
+
+    <!-- ===== 种子装饰 ===== -->
+    <div class="seed-decoration">
+        <span class="seed-icon">🌱</span>
+    </div>
+    <div class="harvest-decoration">
+        🌾 🌽 🌻
+    </div>
+
+    <!-- ===== 主容器 ===== -->
+    <div class="cover-container">
+
+        <!-- 顶部图标行 -->
+        <div class="icon-row">
+            <span class="icon-item">🌤️</span>
+            <span class="icon-item">📊</span>
+            <span class="icon-item">🧠</span>
+            <span class="icon-item">🌾</span>
+            <span class="icon-item">🎨</span>
+        </div>
+
+        <!-- 主标题 -->
+        <h1 class="main-title">
+            <span class="highlight">农讯智绘</span>
+        </h1>
+        <p class="sub-title">智慧农业 · 数据驱动 · 科学决策</p>
+
+        <!-- 装饰线 -->
+        <div class="divider"></div>
+
+        <!-- 特色标签 -->
+        <div class="feature-tags">
+            <span class="tag">🌤️ 实时气象</span>
+            <span class="tag">⚠️ 灾害预警</span>
+            <span class="tag">📄 政策解读</span>
+            <span class="tag">🌾 农事指导</span>
+            <span class="tag">🧠 AI 决策</span>
+        </div>
+
+        <!-- 进入按钮 -->
+        <button class="enter-btn" onclick="enterPlatform()">
+            <span>点击进入平台</span>
+            <span class="arrow">→</span>
+        </button>
+
+        <!-- 底部信息 -->
+        <div class="footer-info">
+            <div class="time-display" id="timeDisplay">--</div>
+            <div class="version">智慧农业信息服务平台</div>
+        </div>
+
+    </div>
+
+    <script>
+        // ===== 生成浮动粒子 =====
+        (function() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 35; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                const size = 3 + Math.random() * 5;
+                p.style.width = size + 'px';
+                p.style.height = size + 'px';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.animationDuration = (14 + Math.random() * 18) + 's';
+                p.style.animationDelay = (Math.random() * 15) + 's';
+                container.appendChild(p);
+            }
+        })();
+
+        // ===== 导航点同步 =====
+        (function() {
+            const dots = document.querySelectorAll('.carousel-dots .dot');
+            // 每 5 秒更新一次高亮（与 CSS 动画同步）
+            let dotIndex = 0;
+            setInterval(() => {
+                dotIndex = (dotIndex + 1) % dots.length;
+                dots.forEach((d, i) => {
+                    d.classList.toggle('active', i === dotIndex);
+                });
+            }, 5000);
+            // 初始除了第一个外都去掉 active
+            dots.forEach((d, i) => d.classList.toggle('active', i === 0));
+        })();
+
+        // ===== 实时时间 =====
+        function updateTime() {
+            const n = new Date();
+            const days = ['日', '一', '二', '三', '四', '五', '六'];
+            const str = n.getFullYear() + '年' +
+                        String(n.getMonth() + 1).padStart(2, '0') + '月' +
+                        String(n.getDate()).padStart(2, '0') + '日 · 星期' + days[n.getDay()] + ' · ' +
+                        String(n.getHours()).padStart(2, '0') + ':' +
+                        String(n.getMinutes()).padStart(2, '0') + ':' +
+                        String(n.getSeconds()).padStart(2, '0');
+            document.getElementById('timeDisplay').textContent = '📅 ' + str;
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        // ===== 进入平台 =====
+        function enterPlatform() {
+            const btn = document.querySelector('.enter-btn');
+            if (btn.disabled) return;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading" style="width:22px;height:22px;border-width:3px;border-color:rgba(26,92,46,0.2);border-top-color:#1a5c2e;"></span> <span>加载中…</span>';
+
+            document.querySelector('.cover-container').style.transition = 'all 0.5s ease';
+            document.querySelector('.cover-container').style.opacity = '0';
+            document.querySelector('.cover-container').style.transform = 'scale(0.95)';
+
+            setTimeout(() => {
+                window.location.href = '/home';
+            }, 500);
+        }
+
+        // ===== 键盘快捷键 =====
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                enterPlatform();
+            }
+        });
+    </script>
+
+</body>
+</html>

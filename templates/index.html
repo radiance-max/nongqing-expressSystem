@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>农讯智绘 · 智能决策平台</title>
+    <!-- ECharts CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: #eef1f5;
+            color: #222;
+            min-height: 100vh;
+        }
+
+        /* ===== 顶部导航 ===== */
+        .header {
+            background: linear-gradient(135deg, #0f5c2a 0%, #1d7a3e 50%, #2d9d56 100%);
+            color: white;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-left { display: flex; align-items: center; gap: 12px; }
+        .header-left .icon { font-size: 26px; }
+        .header-left h1 { font-size: 19px; font-weight: 700; letter-spacing: 0.5px; }
+        .header-left .subtitle { font-size: 11px; opacity: 0.75; margin-top: 1px; }
+        .header-left a { text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px; }
+        .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .header-right .time { font-size: 12px; opacity: 0.85; }
+
+        select, .btn {
+            padding: 7px 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        select {
+            background: rgba(255,255,255,0.18);
+            color: white;
+            -webkit-appearance: none;
+            appearance: none;
+            padding-right: 30px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 12 12'%3E%3Cpath fill='white' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 9px center;
+        }
+        select option { color: #333; background: white; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 500;
+        }
+        .btn-primary { background: white; color: #1a6d2e; }
+        .btn-primary:hover { background: #e8f5e9; transform: translateY(-1px); }
+        .btn-sm { padding: 5px 12px; font-size: 12px; }
+
+        /* ===== 页面容器 ===== */
+        .container { max-width: 1400px; margin: 0 auto; padding: 14px; }
+
+        /* ===== Tab 导航 ===== */
+        .tab-nav {
+            display: flex;
+            gap: 0;
+            margin-bottom: 14px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+        }
+        .tab-nav button {
+            flex: 1;
+            padding: 12px 16px;
+            border: none;
+            background: transparent;
+            font-size: 14px;
+            font-family: inherit;
+            cursor: pointer;
+            color: #666;
+            transition: all 0.2s;
+            border-bottom: 3px solid transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        .tab-nav button:hover { color: #1a6d2e; background: #f6fbf8; }
+        .tab-nav button.active {
+            color: #1a6d2e;
+            border-bottom-color: #2d8a4e;
+            font-weight: 600;
+            background: #edf7f1;
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* ===== 统计卡片 ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 16px 18px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            transition: transform 0.18s, box-shadow 0.18s;
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .stat-card .stat-icon { font-size: 28px; margin-bottom: 6px; }
+        .stat-card .stat-label { font-size: 12px; color: #888; margin-bottom: 3px; }
+        .stat-card .stat-value { font-size: 22px; font-weight: 700; color: #222; }
+        .stat-card .stat-sub { font-size: 11px; color: #999; margin-top: 3px; }
+        .stat-card .card-accent {
+            position: absolute; top: 0; left: 0;
+            width: 4px; height: 100%;
+        }
+        .accent-green { background: #4caf50; }
+        .accent-orange { background: #ff9800; }
+        .accent-blue { background: #2196f3; }
+        .accent-purple { background: #9c27b0; }
+
+        /* ===== 图表 ===== */
+        .chart-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .chart-card {
+            background: white;
+            border-radius: 10px;
+            padding: 14px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .chart-card .chart-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .chart-box { width: 100%; height: 260px; }
+
+        /* ===== 智能决策摘要（看板首页） ===== */
+        .decision-summary {
+            background: linear-gradient(135deg, #f0faf3, #e8f5e9);
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin-bottom: 14px;
+            border-left: 4px solid #2d8a4e;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .decision-summary .ds-left { display: flex; align-items: center; gap: 14px; flex: 1; }
+        .decision-summary .ds-icon { font-size: 32px; }
+        .decision-summary .ds-title { font-size: 15px; font-weight: 600; color: #1a5c2e; }
+        .decision-summary .ds-desc { font-size: 12px; color: #4a7a5a; margin-top: 2px; }
+        .decision-summary .ds-tag {
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #2d8a4e;
+            color: white;
+        }
+        .decision-summary .ds-action {
+            padding: 6px 16px;
+            border: 1px solid #2d8a4e;
+            border-radius: 6px;
+            background: white;
+            color: #2d8a4e;
+            cursor: pointer;
+            font-size: 13px;
+            font-family: inherit;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .decision-summary .ds-action:hover { background: #2d8a4e; color: white; }
+
+        /* ===== 数据源 ===== */
+        .source-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+        }
+        .source-item {
+            background: white;
+            border-radius: 8px;
+            padding: 12px 14px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .source-item .src-icon { font-size: 22px; }
+        .source-item .src-info { flex: 1; min-width: 0; }
+        .source-item .src-name { font-size: 13px; font-weight: 600; color: #333; }
+        .source-item .src-status { font-size: 11px; color: #888; margin-top: 1px; }
+        .source-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%; flex-shrink: 0;
+        }
+        .dot-ok { background: #4caf50; }
+        .dot-wait { background: #ff9800; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+        /* ===== 预警横幅 ===== */
+        .warning-banner {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin-bottom: 14px;
+            display: none;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 2px 8px rgba(231,76,60,0.25);
+        }
+        .warning-banner.show { display: flex; }
+        .warning-banner .warn-icon { font-size: 30px; }
+        .warning-banner .warn-info { flex: 1; }
+        .warning-banner .warn-title { font-size: 16px; font-weight: 700; }
+        .warning-banner .warn-desc { font-size: 12px; opacity: 0.9; margin-top: 3px; }
+        .warning-banner .warn-level {
+            padding: 3px 14px;
+            border-radius: 16px;
+            font-size: 13px;
+            font-weight: 700;
+            background: rgba(255,255,255,0.2);
+            white-space: nowrap;
+        }
+
+        /* ===== 智能决策 Tab ===== */
+        .decision-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .decision-header h2 { font-size: 16px; color: #333; display: flex; align-items: center; gap: 6px; }
+
+        .factors-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .factor-item {
+            background: white;
+            border-radius: 8px;
+            padding: 12px 14px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            text-align: center;
+        }
+        .factor-item .factor-icon { font-size: 22px; }
+        .factor-item .factor-label { font-size: 11px; color: #888; margin: 3px 0; }
+        .factor-item .factor-value { font-size: 14px; font-weight: 600; color: #333; }
+        .factor-item .factor-sub { font-size: 10px; color: #aaa; margin-top: 2px; }
+        .risk-high { color: #e74c3c !important; }
+        .risk-mid { color: #e67e22 !important; }
+        .risk-low { color: #27ae60 !important; }
+
+        /* 方案卡片 */
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .plan-card {
+            background: white;
+            border-radius: 10px;
+            padding: 0;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .plan-card:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+        .plan-card.recommended {
+            border: 2px solid #2d8a4e;
+            position: relative;
+        }
+        .plan-card.recommended::after {
+            content: '⭐ 推荐';
+            position: absolute;
+            top: 8px; right: 8px;
+            background: #2d8a4e;
+            color: white;
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .plan-card .plan-header {
+            padding: 14px 16px 10px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .plan-card .plan-name { font-size: 16px; font-weight: 700; color: #222; }
+        .plan-card .plan-strategy { font-size: 12px; color: #666; margin-top: 4px; line-height: 1.5; }
+        .plan-card .plan-body { padding: 12px 16px 14px; }
+
+        .plan-metrics {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .plan-metric {
+            background: #f8f9fa;
+            border-radius: 6px;
+            padding: 8px 10px;
+            text-align: center;
+        }
+        .plan-metric .pm-label { font-size: 10px; color: #888; }
+        .plan-metric .pm-value { font-size: 15px; font-weight: 700; color: #333; margin-top: 2px; }
+        .plan-metric .pm-unit { font-size: 10px; color: #999; }
+
+        .plan-timeline { margin-bottom: 12px; }
+        .plan-timeline .tl-title { font-size: 12px; font-weight: 600; color: #555; margin-bottom: 6px; }
+        .plan-timeline .tl-item {
+            font-size: 12px;
+            color: #555;
+            padding: 4px 0 4px 16px;
+            position: relative;
+            line-height: 1.5;
+        }
+        .plan-timeline .tl-item::before {
+            content: '';
+            position: absolute; left: 0; top: 10px;
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: #2d8a4e;
+        }
+
+        .plan-pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .plan-pros-cons .pc-box { padding: 8px 10px; border-radius: 6px; font-size: 12px; }
+        .plan-pros-cons .pc-pros { background: #e8f5e9; color: #2e7d32; }
+        .plan-pros-cons .pc-cons { background: #fbe9e7; color: #c62828; }
+        .plan-pros-cons .pc-box .pc-title { font-weight: 600; margin-bottom: 4px; }
+        .plan-pros-cons .pc-box li { margin-left: 14px; padding: 1px 0; }
+
+        /* 对比表格 */
+        .comparison-section {
+            background: white;
+            border-radius: 10px;
+            padding: 16px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+            margin-bottom: 14px;
+        }
+        .comparison-section h3 { font-size: 15px; margin-bottom: 12px; color: #444; }
+        .comp-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        .comp-table th, .comp-table td {
+            padding: 10px 14px;
+            text-align: center;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .comp-table th {
+            background: #f6fbf8;
+            font-weight: 600;
+            color: #444;
+            font-size: 12px;
+        }
+        .comp-table td:first-child {
+            text-align: left;
+            font-weight: 500;
+            color: #555;
+        }
+        .comp-table tr:last-child td { border-bottom: none; }
+        .comp-table .unit-row td { font-size: 11px; color: #aaa; padding-top: 0; }
+
+        .recommendation-box {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-top: 12px;
+        }
+        .recommendation-box .rec-title { font-size: 14px; font-weight: 700; color: #1a5c2e; }
+        .recommendation-box .rec-reason { font-size: 12px; color: #3a6b4a; margin-top: 4px; line-height: 1.5; }
+        .recommendation-box .rec-conditions {
+            font-size: 12px; color: #4a7a5a; margin-top: 6px; padding: 6px 10px;
+            background: rgba(255,255,255,0.5); border-radius: 6px;
+        }
+
+        /* ===== 海报 ===== */
+        .poster-section {
+            background: white;
+            border-radius: 10px;
+            padding: 18px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+        }
+        .poster-section h3 { margin-bottom: 12px; font-size: 15px; color: #444; }
+        .poster-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+        .poster-btns button {
+            padding: 8px 16px; border: 1px solid #ddd; border-radius: 6px;
+            background: white; cursor: pointer; font-size: 13px;
+            font-family: inherit; transition: all 0.2s;
+        }
+        .poster-btns button:hover { border-color: #2d8a4e; color: #2d8a4e; background: #f0faf3; }
+        .poster-preview {
+            text-align: center; min-height: 260px;
+            display: flex; align-items: center; justify-content: center;
+            background: #fafafa; border-radius: 8px; border: 2px dashed #ddd;
+        }
+        .poster-preview img { max-width: 100%; max-height: 500px; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .poster-placeholder { color: #aaa; font-size: 14px; text-align: center; }
+
+        .loading {
+            display: inline-block; width: 18px; height: 18px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top-color: white; border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        .loading-dark {
+            border-color: rgba(0,0,0,0.1);
+            border-top-color: #2d8a4e;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .empty-state { text-align: center; padding: 30px 16px; color: #bbb; }
+        .empty-state .empty-icon { font-size: 40px; margin-bottom: 10px; }
+        .empty-state .empty-text { font-size: 14px; }
+
+        @media (max-width: 900px) {
+            .chart-grid { grid-template-columns: 1fr; }
+            .plans-grid { grid-template-columns: 1fr; }
+            .header { padding: 10px 14px; }
+            .header-left h1 { font-size: 16px; }
+        }
+        @media (max-width: 600px) {
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .tab-nav button { font-size: 12px; padding: 8px 6px; }
+            .plan-metrics { grid-template-columns: 1fr; }
+            .plan-pros-cons { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== 顶部导航 ===== -->
+<header class="header">
+    <div class="header-left">
+        <a href="/">
+            <span class="icon">🚜</span>
+            <div>
+                <h1>农讯智绘 · 智能决策平台</h1>
+                <div class="subtitle">智慧农业信息服务平台</div>
+            </div>
+        </a>
+    </div>
+    <div class="header-right">
+        <span class="time" id="currentTime">--</span>
+        <span class="solar-badge" id="solarBadge" style="display:none;background:rgba(255,255,255,0.2);padding:4px 10px;border-radius:12px;font-size:11px;white-space:nowrap;"></span>
+        <select id="provinceSelect" onchange="onProvinceChange()" style="min-width:110px;">
+            <option value="">选择省份</option>
+        </select>
+        <select id="citySelect" onchange="onCityChange()" style="min-width:110px;">
+            <option value="">选择城市</option>
+        </select>
+        <button class="btn btn-primary" onclick="crawlAllData()" id="crawlBtn">
+            🔄 抓取最新数据
+        </button>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- ===== Tab 导航 ===== -->
+    <div class="tab-nav">
+        <button class="active" onclick="switchTab('dashboard', this)">
+            📊 数据看板
+        </button>
+        <button onclick="switchTab('decision', this)">
+            🧠 智能决策
+        </button>
+        <button onclick="switchTab('poster', this)">
+            🎨 海报生成
+        </button>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- TAB 1: 数据看板 -->
+    <!-- ============================================================ -->
+    <div class="tab-content active" id="tab-dashboard">
+
+        <div class="warning-banner" id="warningBanner">
+            <span class="warn-icon">⚠️</span>
+            <div class="warn-info">
+                <div class="warn-title" id="warnTitle">--</div>
+                <div class="warn-desc" id="warnDesc">--</div>
+            </div>
+            <span class="warn-level" id="warnLevel">--</span>
+        </div>
+
+        <!-- 智能决策摘要（看板首页高亮） -->
+        <div class="decision-summary" id="decisionSummary">
+            <div class="ds-left">
+                <span class="ds-icon">🧠</span>
+                <div>
+                    <div class="ds-title">智能决策 · 今日推荐</div>
+                    <div class="ds-desc" id="dsDesc">请先抓取数据，获取 AI 决策建议</div>
+                </div>
+            </div>
+            <span class="ds-tag" id="dsTag">--</span>
+            <button class="ds-action" onclick="switchTab('decision', document.querySelectorAll('.tab-nav button')[1])">
+                查看完整方案 →
+            </button>
+        </div>
+
+        <!-- 统计卡片 -->
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+                <div class="card-accent accent-green"></div>
+                <div class="stat-icon">🌤️</div>
+                <div class="stat-label">当前天气</div>
+                <div class="stat-value" id="statWeather">--</div>
+                <div class="stat-sub" id="statWeatherSub">点击刷新获取数据</div>
+            </div>
+            <div class="stat-card">
+                <div class="card-accent accent-orange"></div>
+                <div class="stat-icon">⚠️</div>
+                <div class="stat-label">气象预警</div>
+                <div class="stat-value" id="statWarning">--</div>
+                <div class="stat-sub" id="statWarningSub">--</div>
+            </div>
+            <div class="stat-card">
+                <div class="card-accent accent-blue"></div>
+                <div class="stat-icon">📄</div>
+                <div class="stat-label">政策动态</div>
+                <div class="stat-value" id="statPolicy">--</div>
+                <div class="stat-sub" id="statPolicySub">--</div>
+            </div>
+            <div class="stat-card">
+                <div class="card-accent accent-purple"></div>
+                <div class="stat-icon">🌾</div>
+                <div class="stat-label">农事指导</div>
+                <div class="stat-value" id="statGuide">--</div>
+                <div class="stat-sub" id="statGuideSub">--</div>
+            </div>
+        </div>
+
+        <!-- 图表区 -->
+        <div class="chart-grid">
+            <div class="chart-card">
+                <div class="chart-title">🌡️ 七日气温趋势</div>
+                <div class="chart-box" id="weatherTrendChart"></div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-title">🌤️ 天气状况分布</div>
+                <div class="chart-box" id="weatherPieChart"></div>
+            </div>
+        </div>
+
+        <!-- 数据源状态 -->
+        <div class="chart-card" style="margin-bottom:14px;">
+            <div class="chart-title">📡 数据源状态</div>
+            <div class="source-grid" id="sourceGrid">
+                <div class="source-item">
+                    <div class="source-dot dot-wait"></div>
+                    <span class="src-icon">🌤️</span>
+                    <div class="src-info">
+                        <div class="src-name">心知天气</div>
+                        <div class="src-status">等待获取</div>
+                    </div>
+                </div>
+                <div class="source-item">
+                    <div class="source-dot dot-wait"></div>
+                    <span class="src-icon">⚠️</span>
+                    <div class="src-info">
+                        <div class="src-name">高德预警</div>
+                        <div class="src-status">等待获取</div>
+                    </div>
+                </div>
+                <div class="source-item">
+                    <div class="source-dot dot-wait"></div>
+                    <span class="src-icon">📄</span>
+                    <div class="src-info">
+                        <div class="src-name">政策数据</div>
+                        <div class="src-status">等待获取</div>
+                    </div>
+                </div>
+                <div class="source-item">
+                    <div class="source-dot dot-wait"></div>
+                    <span class="src-icon">🌾</span>
+                    <div class="src-info">
+                        <div class="src-name">农事指导</div>
+                        <div class="src-status">等待获取</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 调度器状态 -->
+        <div class="chart-card" style="margin-bottom:14px;">
+            <div class="chart-title">⏰ 自动化调度</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;" id="schedulerGrid">
+                <div style="padding:10px;background:#f8f9fa;border-radius:6px;text-align:center;">
+                    <div style="font-size:11px;color:#888;">📡 数据爬取</div>
+                    <div class="sched-time" style="font-size:16px;font-weight:600;color:#333;">--</div>
+                </div>
+                <div style="padding:10px;background:#f8f9fa;border-radius:6px;text-align:center;">
+                    <div style="font-size:11px;color:#888;">🎨 海报生成</div>
+                    <div class="sched-time" style="font-size:16px;font-weight:600;color:#333;">--</div>
+                </div>
+                <div style="padding:10px;background:#f8f9fa;border-radius:6px;text-align:center;">
+                    <div style="font-size:11px;color:#888;">📤 微信推送</div>
+                    <div class="sched-time" style="font-size:16px;font-weight:600;color:#333;">--</div>
+                </div>
+                <div style="padding:10px;background:#f8f9fa;border-radius:6px;text-align:center;">
+                    <div style="font-size:11px;color:#888;">📅 节气提醒</div>
+                    <div class="sched-time" style="font-size:16px;font-weight:600;color:#333;">--</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- TAB 2: 智能决策（替代原数据详情） -->
+    <!-- ============================================================ -->
+    <div class="tab-content" id="tab-decision">
+        <div class="decision-header">
+            <h2>🧠 智能决策 · 多方案量化对比</h2>
+            <button class="btn btn-primary" onclick="_decisionCache={};loadDecision()">
+                🔄 刷新决策
+            </button>
+        </div>
+
+        <!-- 研判因子条 -->
+        <div class="factors-bar" id="factorsBar">
+            <div class="factor-item">
+                <div class="factor-icon">🌤️</div>
+                <div class="factor-label">当前天气</div>
+                <div class="factor-value" id="factWeather">--</div>
+                <div class="factor-sub" id="factWeatherSub">--</div>
+            </div>
+            <div class="factor-item">
+                <div class="factor-icon">⚠️</div>
+                <div class="factor-label">气象风险</div>
+                <div class="factor-value" id="factWeatherRisk">--</div>
+                <div class="factor-sub">综合评分</div>
+            </div>
+            <div class="factor-item">
+                <div class="factor-icon">🐛</div>
+                <div class="factor-label">病虫害风险</div>
+                <div class="factor-value" id="factPestRisk">--</div>
+                <div class="factor-sub" id="factPestDesc">--</div>
+            </div>
+            <div class="factor-item">
+                <div class="factor-icon">📋</div>
+                <div class="factor-label">政策动态</div>
+                <div class="factor-value" id="factPolicy">--</div>
+                <div class="factor-sub" id="factPolicySub">--</div>
+            </div>
+            <div class="factor-item">
+                <div class="factor-icon">💰</div>
+                <div class="factor-label">资金基线</div>
+                <div class="factor-value" id="factFunding">--</div>
+                <div class="factor-sub">元/亩</div>
+            </div>
+        </div>
+
+        <!-- 方案卡片 -->
+        <div class="plans-grid" id="plansGrid"></div>
+
+        <!-- 对比表格 -->
+        <div class="comparison-section" id="comparisonSection">
+            <h3>📊 多方案量化对比</h3>
+            <div id="comparisonContent">
+                <div class="empty-state">
+                    <div class="empty-icon">📊</div>
+                    <div class="empty-text">请先抓取数据，加载决策方案</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- TAB 3: 海报生成 -->
+    <!-- ============================================================ -->
+    <div class="tab-content" id="tab-poster">
+        <div class="decision-header">
+            <h2>🎨 农事海报</h2>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:16px;">
+            <div class="stat-card" onclick="generatePoster('weather')" style="cursor:pointer;text-align:center;">
+                <div style="font-size:42px;margin-bottom:8px;">🌤️</div>
+                <div style="font-size:15px;font-weight:600;color:#222;">天气海报</div>
+                <div style="font-size:11px;color:#888;margin-top:4px;">当前气象 + 7天预报</div>
+            </div>
+            <div class="stat-card" onclick="generatePoster('warning')" style="cursor:pointer;text-align:center;">
+                <div style="font-size:42px;margin-bottom:8px;">⚠️</div>
+                <div style="font-size:15px;font-weight:600;color:#222;">预警海报</div>
+                <div style="font-size:11px;color:#888;margin-top:4px;">气象预警信息</div>
+            </div>
+            <div class="stat-card" onclick="generatePoster('policy')" style="cursor:pointer;text-align:center;">
+                <div style="font-size:42px;margin-bottom:8px;">📄</div>
+                <div style="font-size:15px;font-weight:600;color:#222;">政策海报</div>
+                <div style="font-size:11px;color:#888;margin-top:4px;">最新农业政策</div>
+            </div>
+            <div class="stat-card" onclick="generatePoster('tech')" style="cursor:pointer;text-align:center;">
+                <div style="font-size:42px;margin-bottom:8px;">🌾</div>
+                <div style="font-size:15px;font-weight:600;color:#222;">指导海报</div>
+                <div style="font-size:11px;color:#888;margin-top:4px;">农事操作指引</div>
+            </div>
+        </div>
+        <div class="poster-preview" id="posterPreview">
+            <div class="poster-placeholder" id="posterPlaceholder">
+                <div style="font-size:48px;margin-bottom:12px;">🖼️</div>
+                <div style="font-size:15px;color:#999;">选择上方海报类型开始生成</div>
+                <div style="font-size:12px;color:#ccc;margin-top:4px;">手机竖版 · 适合微信分享</div>
+            </div>
+        </div>
+        <div id="posterGallery" style="display:none;margin-top:12px;">
+            <div class="chart-title" style="margin-bottom:8px;">📋 最近生成</div>
+            <div id="posterList" style="display:flex;gap:10px;overflow-x:auto;padding:4px 0;"></div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+// ===== 全国行政区划 =====
+let provincesLoaded = false;
+let currentProvince = '';
+
+async function loadProvinces() {
+    try {
+        const r = await fetch('/api/provinces');
+        const d = await r.json();
+        if (d.code !== 200 || !d.data) return;
+        const sel = document.getElementById('provinceSelect');
+        // 默认选中甘肃省
+        let selectedProv = '';
+        d.data.forEach(p => {
+            const opt = document.createElement('option');
+            opt.value = p.name;
+            opt.textContent = p.name;
+            if (p.name === '甘肃省') { opt.selected = true; selectedProv = p.name; }
+            sel.appendChild(opt);
+        });
+        provincesLoaded = true;
+        if (selectedProv) {
+            currentProvince = selectedProv;
+            await loadCities(selectedProv);
+        }
+    } catch(e) { console.error('loadProvinces error:', e); }
+}
+
+async function loadCities(province) {
+    try {
+        const r = await fetch('/api/cities?province=' + encodeURIComponent(province));
+        const d = await r.json();
+        if (d.code !== 200 || !d.data) return;
+        const sel = document.getElementById('citySelect');
+        sel.innerHTML = '<option value="">选择城市</option>';
+        let firstCity = '';
+        d.data.forEach(c => {
+            const opt = document.createElement('option');
+            opt.value = c.name;
+            opt.textContent = c.name;
+            sel.appendChild(opt);
+            if (!firstCity) firstCity = c.name;
+        });
+        // 选第一个城市
+        if (firstCity) { sel.value = firstCity; }
+        onCityChange();
+    } catch(e) { console.error('loadCities error:', e); }
+}
+
+function onProvinceChange() {
+    const sel = document.getElementById('provinceSelect');
+    if (sel.value) {
+        currentProvince = sel.value;
+        loadCities(sel.value);
+    }
+}
+
+
+function updateTime() {
+    const n = new Date();
+    document.getElementById('currentTime').textContent = '📅 ' +
+        n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')+' '+
+        String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')+':'+String(n.getSeconds()).padStart(2,'0');
+}
+setInterval(updateTime,1000); updateTime();
+
+function getCity() { return document.getElementById('citySelect').value; }
+
+// ===== 切换城市 → 自动检测数据并获取 =====
+async function onCityChange() {
+    const city = getCity();
+    if (!city) return;
+    // 先试加载看板
+    await refreshDashboard();
+    // 检查天气卡片是否有数据，没有则自动抓取
+    const weatherVal = document.getElementById('statWeather').textContent;
+    if (!weatherVal || weatherVal === '--') {
+        await autoCrawlForCity(city);
+        await refreshDashboard();
+    }
+    if (document.getElementById('tab-decision').classList.contains('active')) loadDecision();
+}
+
+// ===== Tab 切换 =====
+function switchTab(tabId, btn) {
+    document.querySelectorAll('.tab-nav button').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-'+tabId).classList.add('active');
+    if (tabId==='dashboard') refreshDashboard();
+    if (tabId==='decision') loadDecision();
+}
+
+// ===== 抓取所有数据 =====
+async function crawlAllData() {
+    const btn = document.getElementById('crawlBtn');
+    const city = getCity();
+    btn.innerHTML = '<span class="loading"></span> 获取' + city + '数据...';
+    btn.disabled = true;
+    try {
+        await doCrawl(city);
+        btn.innerHTML = '✅ ' + city + '数据就绪';
+        setTimeout(()=>{btn.innerHTML='🔄 抓取最新数据';btn.disabled=false},2000);
+        refreshDashboard();
+        if (document.getElementById('tab-decision').classList.contains('active')) loadDecision();
+    } catch(e) {
+        btn.innerHTML='❌ 失败';
+        setTimeout(()=>{btn.innerHTML='🔄 重试';btn.disabled=false},1500);
+    }
+}
+
+async function doCrawl(city) {
+    const r = await fetch('/crawl/data', {
+        method:'POST',
+        headers:{'Content-Type':'application/x-www-form-urlencoded'},
+        body:'city='+encodeURIComponent(city)
+    });
+    const d = await r.json();
+    if (d.code !== 200) throw new Error(d.msg || '抓取失败');
+    return d;
+}
+
+async function autoCrawlForCity(city) {
+    try { await doCrawl(city); }
+    catch(e) { console.warn('autoCrawl warning:', e.message); }
+}
+
+// ===== 刷新看板 =====
+async function refreshDashboard() {
+    const city = getCity();
+    // 看板核心数据先加载（不阻塞），决策摘要独立运行不拖慢看板
+    await Promise.all([loadOverview(city), loadWeatherTrend(city), loadWarning(city)]);
+    loadDecisionSummary(city);  // 不阻塞，后台加载
+}
+
+// ===== 看板概览 =====
+async function loadOverview(city) {
+    try {
+        const r = await fetch('/dashboard/overview?city='+encodeURIComponent(city));
+        const d = await r.json();
+        if (d.code!==200) return;
+        const dd = d.data;
+
+        // === 天气卡片：总是优先用实时 API（确保不展示过期数据） ===
+        try {
+            const r2 = await fetch('/api/weather-7day?city='+encodeURIComponent(city));
+            const d2 = await r2.json();
+            if (d2.code===200 && d2.data) {
+                document.getElementById('statWeather').textContent = (d2.data.current_temp||'')+' '+(d2.data.current_weather||'');
+                const liveTime = new Date().toLocaleTimeString('zh-CN', {hour:'2-digit',minute:'2-digit'});
+                document.getElementById('statWeatherSub').textContent = '实时更新 ' + liveTime + ' · 7天预报';
+            } else if (dd.weather) {
+                document.getElementById('statWeather').textContent = (dd.weather.temperature||'')+' '+(dd.weather.weather||'');
+                document.getElementById('statWeatherSub').textContent = '更新: '+(dd.weather.update_time||'-').slice(0,16);
+            } else {
+                document.getElementById('statWeather').textContent='--';
+                document.getElementById('statWeatherSub').textContent='请先抓取数据';
+            }
+        } catch(e) {
+            // 实时 API 不可用 → 回退到缓存数据
+            if (dd.weather) {
+                document.getElementById('statWeather').textContent = (dd.weather.temperature||'')+' '+(dd.weather.weather||'');
+                document.getElementById('statWeatherSub').textContent = '更新: '+(dd.weather.update_time||'-').slice(0,16);
+            } else {
+                document.getElementById('statWeather').textContent='--';
+                document.getElementById('statWeatherSub').textContent='请先抓取数据';
+            }
+        }
+
+        if (dd.warning) {
+            document.getElementById('statWarning').textContent=dd.warning.type||'无预警';
+            document.getElementById('statWarningSub').textContent=dd.warning.level ? (dd.warning.level+' · '+(dd.warning.publish_time||'').slice(0,10)) : '当前安全';
+        } else {
+            document.getElementById('statWarning').textContent='✅ 无预警';
+            document.getElementById('statWarningSub').textContent='当前安全';
+        }
+        document.getElementById('statPolicy').textContent = dd.policy.count>0 ? (dd.policy.count+' 条政策') : '--';
+        document.getElementById('statPolicySub').textContent = dd.policy.latest ? (dd.policy.latest.publish_time||'') : '请先抓取数据';
+        if (dd.guide) {
+            document.getElementById('statGuide').textContent = (dd.guide.temperature||'')+' '+(dd.guide.weather||'');
+            document.getElementById('statGuideSub').textContent = '🌾'+(dd.guide.plant_guide||[]).length+'条 · 🐮'+(dd.guide.breed_guide||[]).length+'条';
+        } else {
+            document.getElementById('statGuide').textContent='--';
+            document.getElementById('statGuideSub').textContent='请先抓取数据';
+        }
+        // 数据源
+        const sg = document.getElementById('sourceGrid');
+        if (dd.data_status) {
+            const srcs = [
+                {key:'weather',name:'心知天气',icon:'🌤️'},
+                {key:'warning',name:'高德预警',icon:'⚠️'},
+                {key:'policy',name:'政策数据',icon:'📄'},
+                {key:'guide',name:'农事指导',icon:'🌾'}
+            ];
+            sg.innerHTML = srcs.map(s=>{
+                const st=dd.data_status[s.key]||{};
+                const ok=st.status&&st.status.includes('✅');
+                return `<div class="source-item"><div class="source-dot ${ok?'dot-ok':'dot-wait'}"></div><span class="src-icon">${s.icon}</span><div class="src-info"><div class="src-name">${s.name}</div><div class="src-status">${st.status||'等待获取'}</div></div></div>`;
+            }).join('');
+        }
+    } catch(e){console.error(e);}
+}
+
+// ===== 天气趋势 =====
+let trendChart=null, pieChart=null;
+async function loadWeatherTrend(city) {
+    try {
+        // 先试缓存
+        let r = await fetch('/dashboard/weather-trend?city='+encodeURIComponent(city));
+        let d = await r.json();
+        // 缓存<7天或没数据 → 直接调 Open-Meteo 轻量 API（所有城市都有7天）
+        if (d.code!==200||!d.data||!d.data.dates||d.data.dates.length<7) {
+            r = await fetch('/api/weather-7day?city='+encodeURIComponent(city));
+            d = await r.json();
+        }
+        if (d.code!==200||!d.data) { showEmptyChart('weatherTrendChart','暂无天气数据'); showEmptyChart('weatherPieChart','暂无天气数据'); return; }
+        const dd = d.data;
+        if (!dd.dates||!dd.dates.length) { showEmptyChart('weatherTrendChart','暂无预报'); showEmptyChart('weatherPieChart','暂无数据'); return; }
+        // 确保天气数据对应数组长度一致（避免不完整渲染）
+        if (!dd.highs || !dd.lows || !dd.weathers || dd.highs.length !== dd.dates.length) {
+            // 数组不匹配 → 直接调 Open-Meteo 获取完整数据
+            try {
+                r = await fetch('/api/weather-7day?city='+encodeURIComponent(city));
+                const freshD = await r.json();
+                if (freshD.code===200 && freshD.data && freshD.data.dates && freshD.data.dates.length >= 7) {
+                    dd.dates = freshD.data.dates;
+                    dd.highs = freshD.data.highs;
+                    dd.lows = freshD.data.lows;
+                    dd.weathers = freshD.data.weathers;
+                }
+            } catch(e) {
+                showEmptyChart('weatherTrendChart','数据不完整'); showEmptyChart('weatherPieChart','数据不完整');
+                return;
+            }
+        }
+
+        const tDom = document.getElementById('weatherTrendChart');
+        if (tDom.querySelector('.empty-state')) { tDom.innerHTML=''; trendChart=null; }
+        if (!trendChart) trendChart=echarts.init(tDom);
+        // 安全校验：如果已有的 chart 绑定了不同 DOM，重新创建
+        if (trendChart && trendChart.getDom() !== tDom) {
+            trendChart.dispose();
+            trendChart = echarts.init(tDom);
+        }
+        trendChart.setOption({
+            tooltip:{trigger:'axis',formatter:function(p){let h='<strong>'+p[0].axisValue+'</strong><br/>';p.forEach(q=>{h+=q.marker+' '+q.seriesName+': '+q.value+'℃<br/>'});return h;}},
+            legend:{data:['最高温','最低温'],bottom:0,textStyle:{fontSize:11}},
+            grid:{left:42,right:18,top:28,bottom:36},
+            xAxis:{type:'category',data:dd.dates,axisLabel:{fontSize:11}},
+            yAxis:{type:'value',name:'℃',nameTextStyle:{fontSize:10},axisLabel:{fontSize:10}},
+            series:[
+                {name:'最高温',type:'line',data:dd.highs,smooth:true,symbol:'circle',symbolSize:7,
+                    lineStyle:{color:'#e74c3c',width:2.5},itemStyle:{color:'#e74c3c'},
+                    areaStyle:{color:{type:'linear',x:0,y:0,x2:0,y2:1,
+                        colorStops:[{offset:0,color:'rgba(231,76,60,0.2)'},{offset:1,color:'rgba(231,76,60,0.02)'}]}}},
+                {name:'最低温',type:'line',data:dd.lows,smooth:true,symbol:'circle',symbolSize:7,
+                    lineStyle:{color:'#3498db',width:2.5},itemStyle:{color:'#3498db'},
+                    areaStyle:{color:{type:'linear',x:0,y:0,x2:0,y2:1,
+                        colorStops:[{offset:0,color:'rgba(52,152,219,0.15)'},{offset:1,color:'rgba(52,152,219,0.02)'}]}}}
+            ]
+        });
+        // pie
+        const wc={}; dd.weathers.forEach(w=>{wc[w]=(wc[w]||0)+1});
+        const pd=Object.entries(wc).map(([n,v])=>({name:n,value:v}));
+        const wColors={'晴':'#f39c12','多云':'#95a5a6','阴':'#7f8c8d','小雨':'#5dade2','中雨':'#3498db','大雨':'#2e86c1','暴雨':'#1a5276','雪':'#aed6f1','雨夹雪':'#85c1e9','雾':'#bdc3c7','小雪':'#d4e6f1','大雪':'#a9cce3','雷阵雨':'#f1c40f'};
+        const pDom = document.getElementById('weatherPieChart');
+        if (pDom.querySelector('.empty-state')) { pDom.innerHTML=''; pieChart=null; }
+        if (!pieChart) pieChart=echarts.init(pDom);
+        if (pieChart && pieChart.getDom() !== pDom) {
+            pieChart.dispose();
+            pieChart = echarts.init(pDom);
+        }
+        pieChart.setOption({
+            tooltip:{trigger:'item',formatter:'{b}: {c}天 ({d}%)'},
+            legend:{bottom:0,textStyle:{fontSize:10}},
+            series:[{type:'pie',radius:['32%','60%'],center:['50%','43%'],avoidLabelOverlap:true,
+                label:{show:true,formatter:'{b}: {c}天',fontSize:11},
+                emphasis:{label:{show:true,fontSize:13,fontWeight:'bold'}},
+                data:pd.map(p=>({name:p.name,value:p.value,itemStyle:{color:wColors[p.name]||'#95a5a6'}}))}]
+        });
+        window.addEventListener('resize',()=>{trendChart&&trendChart.resize();pieChart&&pieChart.resize();});
+    } catch(e){console.error(e);}
+}
+function showEmptyChart(id,t) {
+    const d=document.getElementById(id);
+    if(d) d.innerHTML='<div class="empty-state" style="padding:60px 20px;"><div class="empty-icon">📊</div><div class="empty-text">'+t+'</div></div>';
+}
+
+// ===== 预警 =====
+async function loadWarning(city) {
+    try {
+        const r=await fetch('/dashboard/warning-stats?city='+encodeURIComponent(city));
+        const d=await r.json();
+        const b=document.getElementById('warningBanner');
+        if (d.code===200&&d.data&&d.data.has_warning) {
+            const w=d.data; b.className='warning-banner show';
+            document.getElementById('warnTitle').textContent=w.warning_type;
+            document.getElementById('warnDesc').textContent=(w.defense_guide||'').slice(0,70)+'…';
+            document.getElementById('warnLevel').textContent=w.warning_level;
+            document.getElementById('warnLevel').style.background=w.level_color+'33';
+            document.getElementById('warnLevel').style.color=w.level_color;
+            b.style.background='linear-gradient(135deg,'+w.level_color+','+w.level_color+'dd)';
+        } else { b.className='warning-banner'; }
+    } catch(e){}
+}
+
+// ===== 决策摘要（看板首页） =====
+async function loadDecisionSummary(city) {
+    try {
+        const data = await _getDecision(city);
+        const box=document.getElementById('decisionSummary');
+        if (!data||!data.plans||!data.plans.length) {
+            document.getElementById('dsDesc').textContent='请先抓取数据，获取AI决策建议';
+            document.getElementById('dsTag').textContent='--';
+            return;
+        }
+        const rec=data.comparison&&data.comparison.recommendation||{};
+        const planName=rec.plan_name||data.plans[0].name;
+        const planRisk=data.plans.find(p=>p.id===rec.plan_id)?.risk_assessment?.overall||'--';
+        document.getElementById('dsDesc').textContent=rec.reason||'基于气象、病虫、政策多重研判';
+        document.getElementById('dsTag').textContent=planName.replace(/[^一-龥a-zA-Z]/g,'').slice(0,6)||'推荐';
+    } catch(e){}
+}
+
+// ===================== 决策结果缓存（避免重复调LLM导致结果跳动） =====================
+let _decisionCache = {};
+
+async function _getDecision(city) {
+    // 同一城市复用缓存，不再重复请求
+    if (_decisionCache.city === city && _decisionCache.data) {
+        return _decisionCache.data;
+    }
+    const r = await fetch('/decision/plan?city='+encodeURIComponent(city));
+    const d = await r.json();
+    if (d.code === 200 && d.data) {
+        _decisionCache = { city, data: d.data };
+        return d.data;
+    }
+    return null;
+}
+
+// ============================================================
+// 智能决策 Tab
+// ============================================================
+async function loadDecision() {
+    const city=getCity();
+    const g=document.getElementById('plansGrid');
+    const cc=document.getElementById('comparisonContent');
+    g.innerHTML='<div class="chart-card" style="grid-column:1/-1;"><div class="empty-state"><div class="loading loading-dark" style="width:28px;height:28px;border-width:3px;"></div><div class="empty-text" style="margin-top:10px;">AI 决策生成中…</div></div></div>';
+    cc.innerHTML='';
+
+    const data = await _getDecision(city);
+    if (!data) {
+        g.innerHTML='<div class="chart-card" style="grid-column:1/-1;"><div class="empty-state"><div class="empty-icon">❌</div><div class="empty-text">决策生成失败，请先抓取数据</div></div></div>';
+        return;
+    }
+    // 因子条
+    const f=data.factors||{};
+    document.getElementById('factWeather').textContent=(f.current_temperature||'')+' '+(f.current_weather||'');
+    document.getElementById('factWeatherSub').textContent=f.city||'';
+    const wr=f.weather_risk||{};
+    const wrEl=document.getElementById('factWeatherRisk');
+    wrEl.textContent=wr.level||'--';
+    wrEl.className='factor-value risk-'+(wr.level==='高'?'high':wr.level==='中'?'mid':'low');
+    if (wrEl.nextElementSibling) wrEl.nextElementSibling.textContent='得分:'+(wr.score||'-');
+    const pr=f.pest_risk||{};
+    const prEl=document.getElementById('factPestRisk');
+    prEl.textContent=pr.level||'--';
+    prEl.className='factor-value risk-'+(pr.level==='高'?'high':pr.level==='中'?'mid':'low');
+    document.getElementById('factPestDesc').textContent=(pr.desc||'').slice(0,20);
+    const po=f.policy||{};
+    document.getElementById('factPolicy').textContent=po.subsidy||'暂无';
+    document.getElementById('factPolicySub').textContent=(po.title||'').slice(0,12)||'--';
+    const fb=f.funding_baseline||{};
+    document.getElementById('factFunding').textContent=fb.per_mu||'--';
+
+    // 方案卡片
+    g.innerHTML='';
+    (data.plans||[]).forEach(p=>{
+        const isRec=data.comparison&&data.comparison.recommendation&&data.comparison.recommendation.plan_id===p.id;
+        const c=document.createElement('div');
+        c.className='plan-card'+(isRec?' recommended':'');
+        const ce=p.cost_estimate||{};
+        const eb=p.expected_benefit||{};
+        const ra=p.risk_assessment||{};
+        c.innerHTML=`
+            <div class="plan-header">
+                <div class="plan-name">${p.name||''}</div>
+                <div class="plan-strategy">${p.strategy||''}</div>
+            </div>
+            <div class="plan-body">
+                <div class="plan-metrics">
+                    <div class="plan-metric">
+                        <div class="pm-label">💰 投入成本</div>
+                        <div class="pm-value">${ce.total||'--'}</div>
+                        <div class="pm-unit">${ce.unit||''}</div>
+                    </div>
+                    <div class="plan-metric">
+                        <div class="pm-label">📈 预期保产率</div>
+                        <div class="pm-value">${eb.yield_rate||'--'}</div>
+                        <div class="pm-unit">${eb.stability||''}</div>
+                    </div>
+                    <div class="plan-metric">
+                        <div class="pm-label">⚠️ 综合风险</div>
+                        <div class="pm-value" style="color:${ra.overall==='高'?'#e74c3c':ra.overall==='中'?'#e67e22':'#27ae60'}">${ra.overall||'--'}</div>
+                        <div class="pm-unit">天气:${ra.weather_risk||'--'} 病虫:${ra.pest_risk||'--'}</div>
+                    </div>
+                </div>
+                ${p.timeline?`<div class="plan-timeline"><div class="tl-title">📅 操作时间线</div>${
+                    Object.entries(p.timeline).map(([k,v])=>`<div class="tl-item"><strong>${k}</strong>：${(v||[]).join('；')}</div>`).join('')
+                }</div>`:''}
+                ${p.pros&&p.cons?`<div class="plan-pros-cons">
+                    <div class="pc-box pc-pros"><div class="pc-title">✅ 优势</div><ul>${p.pros.map(t=>'<li>'+t+'</li>').join('')}</ul></div>
+                    <div class="pc-box pc-cons"><div class="pc-title">⚠️ 劣势</div><ul>${p.cons.map(t=>'<li>'+t+'</li>').join('')}</ul></div>
+                </div>`:''}
+                ${ce.subsidy_note?`<div style="margin-top:8px;font-size:11px;color:#888;background:#f0faf3;padding:6px 10px;border-radius:4px;">💡 ${ce.subsidy_note}</div>`:''}
+            </div>
+        `;
+        g.appendChild(c);
+    });
+
+        // 对比表格
+        try {
+        const cmp=data.comparison;
+        if (cmp&&cmp.rows&&cmp.rows.length) {
+            const planIds=data.plans.map(p=>p.id);
+            const planNames=data.plans.map(p=>p.name.replace(/[🧠🌾🚀🛡️]/g,'').trim());
+            let html='<table class="comp-table"><thead><tr><th style="text-align:left">对比维度</th>';
+            planNames.forEach(n=>{html+='<th>'+n+'</th>'});
+            html+='</tr></thead><tbody>';
+            cmp.rows.forEach(row=>{
+                html+='<tr><td>'+row.dimension+'</td>';
+                planIds.forEach(pid=>{
+                    html+='<td><strong>'+(row.values[pid]||'-')+'</strong></td>';
+                });
+                html+='</tr>';
+                if (row.unit) {
+                    html+='<tr class="unit-row"><td></td>';
+                    planIds.forEach(()=>{html+='<td>'+row.unit+'</td>'});
+                    html+='</tr>';
+                }
+            });
+            html+='</tbody></table>';
+            if (cmp.recommendation) {
+                html+=`<div class="recommendation-box">
+                    <div class="rec-title">⭐ 推荐：${cmp.recommendation.plan_name}</div>
+                    <div class="rec-reason">${cmp.recommendation.reason||''}</div>
+                    ${cmp.recommendation.conditions?`<div class="rec-conditions">📋 ${cmp.recommendation.conditions}</div>`:''}
+                </div>`;
+            }
+            cc.innerHTML=html;
+        } else {
+            cc.innerHTML='<div class="empty-state"><div class="empty-icon">📊</div><div class="empty-text">暂无对比数据</div></div>';
+        }
+    } catch(e) {
+        g.innerHTML='<div class="chart-card" style="grid-column:1/-1;"><div class="empty-state"><div class="empty-icon">❌</div><div class="empty-text">请求失败: '+e.message+'</div></div></div>';
+    }
+}
+
+// ===== 调度器状态 & 节气 =====
+async function loadSchedulerStatus() {
+    // 调度器由 run.py 自动启动，直接显示固定时间表
+    const times = document.querySelectorAll('.sched-time');
+    const schedTimes = ['06:00', '06:30', '07:00', '08:00'];
+    schedTimes.forEach((t, i) => { if (times[i]) times[i].textContent = '每天 ' + t; });
+    // 从 API 获取节气信息
+    try {
+        const r = await fetch('/api/solar-term');
+        const d = await r.json();
+        if (d.code === 200 && d.data && d.data.current) {
+            const st = d.data.current;
+            const badge = document.getElementById('solarBadge');
+            badge.style.display = 'inline';
+            badge.textContent = '🌿 ' + st.name + ' | ' + (st.advice || '').slice(0, 20) + '…';
+            badge.title = st.advice;
+        }
+    } catch(e) { console.error('solar term error:', e); }
+}
+
+async function loadSolarTerm() {
+    try {
+        const r = await fetch('/api/solar-term');
+        const d = await r.json();
+        if (d.code === 200 && d.data && d.data.current) {
+            const st = d.data.current;
+            const badge = document.getElementById('solarBadge');
+            badge.style.display = 'inline';
+            badge.textContent = '🌿 ' + st.name + ' ' + (st.advice || '').slice(0, 24) + '…';
+            badge.title = st.advice + '\n' + (st.tips || []).join('\n');
+        }
+    } catch(e) {}
+}
+
+// ===== 海报生成 =====
+const posterLabels = { weather: '🌤️ 天气海报', warning: '⚠️ 预警海报', policy: '📄 政策海报', tech: '🌾 指导海报' };
+
+async function generatePoster(type) {
+    const pv = document.getElementById('posterPreview');
+    const label = posterLabels[type] || '海报';
+    pv.innerHTML = `<div class="poster-placeholder"><div class="loading loading-dark" style="width:36px;height:36px;border-width:3px;margin:20px auto;"></div><div style="font-size:14px;color:#888;">正在生成 ${label}…</div></div>`;
+    const city = getCity();
+    try {
+        const r = await fetch('/generate/poster', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: 'city=' + encodeURIComponent(city) + '&type=' + type
+        });
+        const d = await r.json();
+        if (d.code === 200 && d.data && d.data.poster_url) {
+            const url = d.data.poster_url + '?t=' + Date.now();
+            pv.innerHTML = `<img src="${url}" alt="${label}" style="max-width:100%;max-height:600px;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,0.15);">`;
+            // 加入最近生成列表
+            const gallery = document.getElementById('posterGallery');
+            const list = document.getElementById('posterList');
+            gallery.style.display = 'block';
+            const thumb = document.createElement('a');
+            thumb.href = url;
+            thumb.target = '_blank';
+            thumb.innerHTML = `<img src="${url}" style="height:100px;border-radius:6px;border:2px solid #ddd;flex-shrink:0;">`;
+            thumb.title = `${city} ${label}`;
+            list.insertBefore(thumb, list.firstChild);
+            while (list.children.length > 8) list.removeChild(list.lastChild);
+        } else {
+            pv.innerHTML = `<div class="poster-placeholder">❌ ${d.msg || '生成失败，请先获取数据'}</div>`;
+        }
+    } catch (e) {
+        pv.innerHTML = '<div class="poster-placeholder">❌ 网络错误，请重试</div>';
+    }
+}
+
+// ===== 初始化 =====
+document.addEventListener('DOMContentLoaded', async () => {
+    await loadProvinces();
+    // loadProvinces 会自动触发 loadCities → onCityChange → refreshDashboard
+    // 加载调度器状态和节气信息（不影响主流程）
+    loadSchedulerStatus();
+    loadSolarTerm();
+});
+</script>
+</body>
+</html>

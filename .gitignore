@@ -1,0 +1,40 @@
+# 忽略API配置文件（保护API Key）
+config.py
+
+# Python编译缓存
+__pycache__/
+*.pyc
+
+# 运行时的测试图片和海报
+posters/
+static/posters/
+
+# ChromaDB向量索引（自动生成，无需版本控制）
+.rag_index/
+scripts/knowledge_base/.rag_index/
+
+# IDE配置
+.idea/
+.vscode/
+
+# 虚拟环境
+.venv/
+venv/
+
+# 日志
+logs/
+*.log
+
+# 环境变量文件（保留模板）
+.env
+.env.*
+!.env.example
+
+# 运行时缓存（爬虫抓取的天气/预警/农事指导缓存，每次运行都会重新生成）
+data/weather_*.json
+data/warning_*.json
+data/nongshi_guide/
+
+# 微信开发者工具临时文件
+miniprogram/*.png
+

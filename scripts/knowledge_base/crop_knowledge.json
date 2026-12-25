@@ -1,0 +1,1844 @@
+{
+  "玉米": {
+    "scientific_name": "Zea mays",
+    "suitable_regions": [
+      "东北",
+      "华北",
+      "西北",
+      "华中",
+      "西南"
+    ],
+    "growth_stages": [
+      {
+        "stage": "播种-出苗期",
+        "duration": "10-15天",
+        "temp_range": "10-12℃",
+        "key_points": "足墒播种，地温稳定在10℃以上，播种深度3-5cm",
+        "management": "播前种子处理（包衣），防治地下害虫，及时查苗补种"
+      },
+      {
+        "stage": "苗期",
+        "duration": "25-30天",
+        "temp_range": "18-20℃",
+        "key_points": "蹲苗促壮，控制水分，中耕松土提高地温",
+        "management": "3叶间苗、5叶定苗，及时中耕除草，防治地老虎"
+      },
+      {
+        "stage": "拔节-大喇叭口期",
+        "duration": "25-30天",
+        "temp_range": "22-26℃",
+        "key_points": "需水需肥关键期，穗分化决定产量潜力",
+        "management": "重施穗肥（氮肥为主），大喇叭口期培土，防治玉米螟"
+      },
+      {
+        "stage": "抽雄-开花期",
+        "duration": "10-15天",
+        "temp_range": "25-28℃",
+        "key_points": "开花授粉期，对高温干旱最敏感",
+        "management": "保持土壤湿润，遇35℃以上高温及时灌溉降温，人工辅助授粉"
+      },
+      {
+        "stage": "灌浆-成熟期",
+        "duration": "35-45天",
+        "temp_range": "22-25℃",
+        "key_points": "粒重形成期，保证充足光照和水分",
+        "management": "追施粒肥（钾肥为主），防治蚜虫、粘虫，适时收获"
+      }
+    ],
+    "pest_diseases": {
+      "主要病害": [
+        {
+          "name": "大斑病",
+          "condition": "多雨高湿天气",
+          "prevention": "选用抗病品种，发病初期喷施苯醚甲环唑或多菌灵"
+        },
+        {
+          "name": "小斑病",
+          "condition": "温暖多雨季节",
+          "prevention": "加强田间管理，合理密植，药剂防治同大斑病"
+        },
+        {
+          "name": "锈病",
+          "condition": "夏季高温多雨",
+          "prevention": "选用抗病品种，发病初期喷施三唑酮"
+        },
+        {
+          "name": "茎腐病",
+          "condition": "连作地、多雨",
+          "prevention": "轮作倒茬，种子包衣处理"
+        }
+      ],
+      "主要虫害": [
+        {
+          "name": "玉米螟",
+          "stage": "大喇叭口期",
+          "prevention": "心叶末期施BT颗粒剂或释放赤眼蜂"
+        },
+        {
+          "name": "蚜虫",
+          "stage": "抽雄-灌浆期",
+          "prevention": "喷施吡虫啉或啶虫脒，注意保护天敌"
+        },
+        {
+          "name": "粘虫",
+          "stage": "苗期-穗期",
+          "prevention": "及时监测，幼虫3龄前喷施高效氯氟氰菊酯"
+        },
+        {
+          "name": "地老虎",
+          "stage": "苗期",
+          "prevention": "播前土壤处理，毒饵诱杀"
+        }
+      ]
+    },
+    "fertilizer_guide": "基肥：有机肥2-3吨/亩+复合肥30-40kg/亩；穗肥：尿素15-20kg/亩；粒肥：钾肥10kg/亩",
+    "water_guide": "苗期控水，拔节-抽雄期需水量最大（占总需水量40-50%），灌浆期保持湿润"
+  },
+  "水稻": {
+    "scientific_name": "Oryza sativa",
+    "suitable_regions": [
+      "华东",
+      "华中",
+      "华南",
+      "西南",
+      "东北"
+    ],
+    "growth_stages": [
+      {
+        "stage": "育秧期",
+        "duration": "25-35天",
+        "temp_range": "12-15℃",
+        "key_points": "培育壮秧是高产基础，秧龄30-35天",
+        "management": "保温育秧，防治绵腐病、立枯病，适期炼苗"
+      },
+      {
+        "stage": "移栽-返青期",
+        "duration": "5-7天",
+        "temp_range": "15-20℃",
+        "key_points": "浅水插秧，深水护苗，保证基本苗数",
+        "management": "移栽前施送嫁肥，栽后浅水勤灌，查苗补缺"
+      },
+      {
+        "stage": "分蘖期",
+        "duration": "20-30天",
+        "temp_range": "20-25℃",
+        "key_points": "争取有效分蘖，控制无效分蘖",
+        "management": "浅水灌溉促分蘖，够苗晒田控蘖，追施分蘖肥"
+      },
+      {
+        "stage": "拔节-孕穗期",
+        "duration": "15-20天",
+        "temp_range": "25-30℃",
+        "key_points": "幼穗分化期，对水肥需求最旺盛",
+        "management": "复水灌溉，重施穗肥，防治稻瘟病、纹枯病"
+      },
+      {
+        "stage": "抽穗-开花期",
+        "duration": "10-15天",
+        "temp_range": "25-30℃",
+        "key_points": "开花授粉期，遇低温或高温影响结实率",
+        "management": "水层灌溉，遇35℃以上高温加深水层降温"
+      },
+      {
+        "stage": "灌浆-成熟期",
+        "duration": "25-40天",
+        "temp_range": "22-28℃",
+        "key_points": "籽粒充实期，保证光合作用和物质转运",
+        "management": "干湿交替灌溉，追施粒肥，防治稻飞虱，适时收获"
+      }
+    ],
+    "pest_diseases": {
+      "主要病害": [
+        {
+          "name": "稻瘟病",
+          "condition": "阴雨高湿、偏施氮肥",
+          "prevention": "选用抗病品种，三环唑或稻瘟灵预防"
+        },
+        {
+          "name": "纹枯病",
+          "condition": "高温高湿、密植",
+          "prevention": "合理密植，晒田控蘖，苯甲·丙环唑防治"
+        },
+        {
+          "name": "稻曲病",
+          "condition": "抽穗期遇多雨",
+          "prevention": "破口前5-7天喷施戊唑醇或氟硅唑"
+        },
+        {
+          "name": "白叶枯病",
+          "condition": "台风暴雨后",
+          "prevention": "选用抗病品种，叶枯唑或噻菌铜防治"
+        }
+      ],
+      "主要虫害": [
+        {
+          "name": "稻飞虱",
+          "stage": "分蘖-灌浆期",
+          "prevention": "吡蚜酮或烯啶虫胺，注意田间水位管理"
+        },
+        {
+          "name": "二化螟",
+          "stage": "分蘖-孕穗期",
+          "prevention": "氯虫苯甲酰胺或阿维菌素"
+        },
+        {
+          "name": "稻纵卷叶螟",
+          "stage": "分蘖-抽穗期",
+          "prevention": "甲维盐或茚虫威，保护天敌"
+        }
+      ]
+    },
+    "fertilizer_guide": "基肥：有机肥2-3吨/亩+复合肥25-30kg/亩；分蘖肥：尿素10-12kg/亩；穗肥：尿素8-10kg/亩+钾肥8kg/亩",
+    "water_guide": "浅水插秧→薄水分蘖→够苗晒田→复水孕穗→干湿灌浆→落干收获"
+  },
+  "小麦": {
+    "scientific_name": "Triticum aestivum",
+    "suitable_regions": [
+      "华北",
+      "西北",
+      "华东",
+      "华中",
+      "东北"
+    ],
+    "growth_stages": [
+      {
+        "stage": "播种-出苗期",
+        "duration": "7-10天",
+        "temp_range": "15-18℃",
+        "key_points": "足墒播种，播深3-5cm，保证全苗匀苗",
+        "management": "种子包衣或药剂拌种，防治地下害虫"
+      },
+      {
+        "stage": "分蘖-越冬期",
+        "duration": "40-50天",
+        "temp_range": "5-12℃",
+        "key_points": "冬前形成壮苗，保证足够的分蘖数",
+        "management": "冬前追施分蘖肥，浇越冬水，镇压保墒防冻"
+      },
+      {
+        "stage": "返青-拔节期",
+        "duration": "30-40天",
+        "temp_range": "8-15℃",
+        "key_points": "春季管理关键期，决定成穗数",
+        "management": "返青期追施尿素，拔节期控旺促壮，防治纹枯病"
+      },
+      {
+        "stage": "抽穗-开花期",
+        "duration": "15-20天",
+        "temp_range": "18-22℃",
+        "key_points": "决定穗粒数的关键期，需水需肥量最大",
+        "management": "浇抽穗扬花水，追施孕穗肥，防治赤霉病、蚜虫"
+      },
+      {
+        "stage": "灌浆-成熟期",
+        "duration": "30-35天",
+        "temp_range": "20-25℃",
+        "key_points": "决定千粒重，防止早衰和干热风",
+        "management": "叶面喷施磷酸二氢钾，浇灌浆水，防治干热风"
+      }
+    ],
+    "pest_diseases": {
+      "主要病害": [
+        {
+          "name": "赤霉病",
+          "condition": "抽穗扬花期遇连续阴雨",
+          "prevention": "见花打药，氰烯菌酯或戊唑醇，雨后补喷"
+        },
+        {
+          "name": "纹枯病",
+          "condition": "春季多雨高湿",
+          "prevention": "返青后喷施噻呋酰胺或苯甲·丙环唑"
+        },
+        {
+          "name": "锈病",
+          "condition": "春季温暖多雨",
+          "prevention": "选用抗病品种，三唑酮或戊唑醇防治"
+        },
+        {
+          "name": "白粉病",
+          "condition": "密度大、阴雨多",
+          "prevention": "合理密植，三唑类杀菌剂防治"
+        }
+      ],
+      "主要虫害": [
+        {
+          "name": "蚜虫",
+          "stage": "抽穗-灌浆期",
+          "prevention": "吡虫啉或啶虫脒，注意保护瓢虫等天敌"
+        },
+        {
+          "name": "红蜘蛛",
+          "stage": "返青-拔节期",
+          "prevention": "阿维菌素或哒螨灵"
+        },
+        {
+          "name": "吸浆虫",
+          "stage": "抽穗期",
+          "prevention": "土壤处理+成虫期喷施高效氯氰菊酯"
+        }
+      ]
+    },
+    "fertilizer_guide": "基肥：有机肥2-3吨/亩+复合肥30-40kg/亩；返青肥：尿素10-15kg/亩；孕穗肥：尿素5-8kg/亩+钾肥5kg/亩",
+    "water_guide": "底墒充足→冬灌越冬→返青水→拔节水→抽穗扬花水→灌浆水（视降雨）"
+  },
+  "蔬菜": {
+    "scientific_name": "",
+    "suitable_regions": [
+      "华北",
+      "华东",
+      "华中",
+      "华南",
+      "西南",
+      "西北",
+      "东北"
+    ],
+    "growth_stages": [],
+    "pest_diseases": {
+      "主要病害": [
+        {
+          "name": "霜霉病",
+          "condition": "低温高湿",
+          "prevention": "加强通风降湿，甲霜灵或霜霉威防治"
+        },
+        {
+          "name": "白粉病",
+          "condition": "温暖干燥",
+          "prevention": "硫磺熏蒸或三唑酮防治"
+        },
+        {
+          "name": "疫病",
+          "condition": "高温多雨",
+          "prevention": "甲霜灵锰锌或烯酰吗啉防治"
+        }
+      ],
+      "主要虫害": [
+        {
+          "name": "蚜虫",
+          "stage": "整个生长期",
+          "prevention": "黄板诱杀+吡虫啉喷雾"
+        },
+        {
+          "name": "菜青虫",
+          "stage": "苗期-莲座期",
+          "prevention": "BT制剂或甲维盐"
+        },
+        {
+          "name": "蓟马",
+          "stage": "苗期",
+          "prevention": "乙基多杀菌素或噻虫嗪"
+        }
+      ]
+    },
+    "fertilizer_guide": "基肥：腐熟有机肥3-5吨/亩+复合肥50kg/亩；追肥：每次采收后追施平衡肥",
+    "water_guide": "保持土壤湿润，避免大水漫灌，推荐滴灌或膜下灌溉",
+    "general_advice": {
+      "春季": "防低温冷害，保护地育苗，适时定植",
+      "夏季": "防高温干旱，遮阳降温，及时防治病虫害",
+      "秋季": "防连阴雨，注意排水，适期播种秋冬菜",
+      "冬季": "大棚保温防冻，补光增温"
+    }
+  },
+  "油菜": {
+    "scientific_name": "Brassica napus",
+    "suitable_regions": [
+      "华东",
+      "华中",
+      "西南",
+      "华南"
+    ],
+    "growth_stages": [
+      {
+        "stage": "播种-出苗期",
+        "duration": "5-7天",
+        "temp_range": "15-18℃",
+        "key_points": "适期播种，培育壮苗",
+        "management": "精细整地，施足基肥，及时间苗定苗"
+      },
+      {
+        "stage": "苗期",
+        "duration": "50-60天",
+        "temp_range": "10-15℃",
+        "key_points": "冬前形成壮苗，安全越冬",
+        "management": "追施苗肥，中耕松土，防治菜青虫、蚜虫"
+      },
+      {
+        "stage": "蕾薹期",
+        "duration": "20-30天",
+        "temp_range": "8-12℃",
+        "key_points": "春后快速生长，决定有效分枝数",
+        "management": "追施薹肥（尿素+钾肥），注意清沟排水"
+      },
+      {
+        "stage": "开花期",
+        "duration": "25-30天",
+        "temp_range": "12-20℃",
+        "key_points": "开花授粉期，对温度最敏感",
+        "management": "初花期喷施硼肥，防治菌核病，放蜂授粉"
+      },
+      {
+        "stage": "角果成熟期",
+        "duration": "30-35天",
+        "temp_range": "15-22℃",
+        "key_points": "籽粒充实期，防早衰防倒伏",
+        "management": "叶面喷施磷酸二氢钾，适时收获"
+      }
+    ],
+    "pest_diseases": {
+      "主要病害": [
+        {
+          "name": "菌核病",
+          "condition": "开花期多雨高湿",
+          "prevention": "合理轮作，初花期喷施菌核净或多菌灵"
+        },
+        {
+          "name": "霜霉病",
+          "condition": "阴雨天气",
+          "prevention": "加强田间排水，甲霜灵防治"
+        }
+      ],
+      "主要虫害": [
+        {
+          "name": "蚜虫",
+          "stage": "苗期-开花期",
+          "prevention": "吡虫啉防治，保护天敌"
+        },
+        {
+          "name": "菜青虫",
+          "stage": "苗期-薹期",
+          "prevention": "BT制剂或甲维盐"
+        }
+      ]
+    },
+    "fertilizer_guide": "基肥：有机肥2吨/亩+复合肥30kg/亩+硼肥1kg/亩；薹肥：尿素8-10kg/亩+钾肥5kg/亩",
+    "water_guide": "苗期保持湿润，薹花期需水量大，注意排水防渍"
+  },
+  "马铃薯": {
+    "scientific_name": "Solanum tuberosum",
+    "suitable_regions": [
+      "西北",
+      "东北",
+      "华北",
+      "西南",
+      "华中"
+    ],
+    "growth_stages": [
+      {
+        "stage": "播种-出苗期",
+        "duration": "20-30天",
+        "temp_range": "12-15℃",
+        "key_points": "种薯处理，催芽后播种",
+        "management": "选用脱毒种薯，切块拌种，深播10-15cm"
+      },
+      {
+        "stage": "苗期-现蕾期",
+        "duration": "20-25天",
+        "temp_range": "15-20℃",
+        "key_points": "茎叶生长，匍匐茎形成",
+        "management": "及时中耕培土，追施苗肥，防治早疫病"
+      },
+      {
+        "stage": "开花-结薯期",
+        "duration": "30-40天",
+        "temp_range": "15-22℃",
+        "key_points": "块茎膨大关键期，对水肥需求最大",
+        "management": "保持土壤湿润，追施钾肥，第二次培土，防治晚疫病"
+      },
+      {
+        "stage": "淀粉积累-成熟期",
+        "duration": "20-30天",
+        "temp_range": "18-20℃",
+        "key_points": "块茎淀粉积累，控制水肥",
+        "management": "停止浇水，促进薯皮老化，适时收获"
+      }
+    ],
+    "pest_diseases": {
+      "主要病害": [
+        {
+          "name": "晚疫病",
+          "condition": "阴雨高湿",
+          "prevention": "甲霜灵锰锌或烯酰吗啉，7天一次轮换用药"
+        },
+        {
+          "name": "早疫病",
+          "condition": "高温干旱",
+          "prevention": "代森锰锌或百菌清预防"
+        }
+      ],
+      "主要虫害": [
+        {
+          "name": "蚜虫",
+          "stage": "苗期",
+          "prevention": "吡虫啉防治，同时也是病毒病传播媒介"
+        },
+        {
+          "name": "二十八星瓢虫",
+          "stage": "开花-结薯期",
+          "prevention": "高效氯氰菊酯或阿维菌素"
+        }
+      ]
+    },
+    "fertilizer_guide": "基肥：有机肥2-3吨/亩+复合肥50kg/亩；现蕾期追施钾肥20kg/亩",
+    "water_guide": "苗期适量，结薯期保持土壤湿润（70-80%田间持水量），成熟期停止灌水",
+    "notes": "忌连作，需3年以上轮作；忌与茄科作物（番茄、烟草）重茬"
+  },
+  "大豆": {
+    "scientific_name": "Glycine max",
+    "suitable_regions": [
+      "东北",
+      "华北",
+      "华中",
+      "西南"
+    ],
+    "growth_stages": [
+      {
+        "stage": "播种-出苗期",
+        "duration": "7-12天",
+        "temp_range": "15-20℃",
+        "key_points": "足墒播种、保苗齐苗是稳产基础",
+        "management": "播前精选包衣种子，适墒浅播，苗期及时查苗补苗"
+      },
+      {
+        "stage": "分枝-开花期",
+        "duration": "20-30天",
+        "temp_range": "22-28℃",
+        "key_points": "营养生长向生殖生长过渡，对水肥较敏感",
+        "management": "中耕除草促根瘤形成，长势偏弱地块追施少量氮磷钾"
+      },
+      {
+        "stage": "结荚-鼓粒期",
+        "duration": "25-35天",
+        "temp_range": "24-30℃",
+        "key_points": "决定粒数和粒重的关键时期",
+        "management": "遇旱及时灌水，叶面补硼钼钾肥，重点防治豆荚螟和食心虫"
+      },
+      {
+        "stage": "成熟期",
+        "duration": "10-15天",
+        "temp_range": "18-25℃",
+        "key_points": "防止炸荚落粒和雨后霉变",
+        "management": "适期收获，田间积水地块提前排水，收后及时干燥"
+      }
+    ],
+    "pest_diseases": {
+      "主要病害": [
+        {
+          "name": "大豆霜霉病",
+          "condition": "低温高湿、连作田",
+          "prevention": "选用抗病品种，实行轮作，发病初期喷施甲霜灵或烯酰吗啉"
+        },
+        {
+          "name": "大豆紫斑病",
+          "condition": "鼓粒后期多雨高湿",
+          "prevention": "合理密植、降低田间湿度，结荚期喷施嘧菌酯或多菌灵"
+        }
+      ],
+      "主要虫害": [
+        {
+          "name": "豆荚螟",
+          "stage": "开花-结荚期",
+          "prevention": "成虫盛发期诱杀并及时喷施氯虫苯甲酰胺或甲维盐"
+        },
+        {
+          "name": "大豆蚜虫",
+          "stage": "苗期-鼓粒期",
+          "prevention": "加强监测，保护瓢虫等天敌，发生重时喷施啶虫脒或吡虫啉"
+        }
+      ]
+    },
+    "fertilizer_guide": "基肥：有机肥1.5-2吨/亩，复合肥15-20kg/亩；花荚期可叶面补施磷酸二氢钾、硼肥、钼肥",
+    "water_guide": "苗期控制旺长，开花结荚到鼓粒期保持土壤湿润，遇连续干旱及时灌溉，成熟前避免积水"
+  },
+  "柑橘": {
+    "scientific_name": "Citrus reticulata",
+    "suitable_regions": [
+      "华东",
+      "华中",
+      "华南",
+      "西南"
+    ],
+    "growth_stages": [
+      {
+        "stage": "春梢萌发期",
+        "duration": "20-30天",
+        "temp_range": "18-25℃",
+        "key_points": "促梢整齐、恢复树势",
+        "management": "萌芽前施速效肥，保持园地湿润，清园压低越冬病虫基数"
+      },
+      {
+        "stage": "开花-坐果期",
+        "duration": "25-35天",
+        "temp_range": "20-28℃",
+        "key_points": "稳花稳果、防止生理落果",
+        "management": "控制春梢过旺，花前补硼补钙，遇旱及时灌水，必要时疏花疏果"
+      },
+      {
+        "stage": "果实膨大期",
+        "duration": "60-90天",
+        "temp_range": "25-32℃",
+        "key_points": "需肥需水量大，决定产量和果个",
+        "management": "分次追施高钾肥，覆盖保墒，雨后排水，重点防治木虱、红蜘蛛和潜叶蛾"
+      },
+      {
+        "stage": "转色-成熟期",
+        "duration": "30-45天",
+        "temp_range": "15-25℃",
+        "key_points": "促进着色与糖分积累，防裂果落果",
+        "management": "控氮增钾，保持土壤水分稳定，避免大水大肥，适期采收"
+      }
+    ],
+    "pest_diseases": {
+      "主要病害": [
+        {
+          "name": "柑橘黄龙病",
+          "condition": "病树带毒、木虱传播",
+          "prevention": "严控苗木来源，及时清除病树，统防统治木虱"
+        },
+        {
+          "name": "柑橘溃疡病",
+          "condition": "高温多雨、风雨伤口多",
+          "prevention": "夏梢期重点防控，喷施铜制剂，减少机械和风雨伤口"
+        }
+      ],
+      "主要虫害": [
+        {
+          "name": "柑橘木虱",
+          "stage": "新梢抽发期",
+          "prevention": "新梢嫩期统一防治，可用噻虫嗪或螺虫乙酯，压低传播风险"
+        },
+        {
+          "name": "红蜘蛛",
+          "stage": "春梢-果实膨大期",
+          "prevention": "加强叶背监测，发生初期喷施阿维菌素或乙螨唑"
+        }
+      ]
+    },
+    "fertilizer_guide": "基肥：采果后施腐熟有机肥2-3吨/亩；春梢、稳果、膨果期分次追施氮磷钾复合肥和高钾肥，并补钙硼镁",
+    "water_guide": "春梢和膨果期保持土壤湿润，雨季及时排水，果实转色期避免忽干忽湿以防裂果"
+  },
+  "茶叶": {
+    "scientific_name": "Camellia sinensis",
+    "suitable_regions": [
+      "华东",
+      "华中",
+      "华南",
+      "西南"
+    ],
+    "growth_stages": [
+      {
+        "stage": "春芽萌发期",
+        "duration": "20-30天",
+        "temp_range": "12-20℃",
+        "key_points": "春茶品质形成关键阶段",
+        "management": "浅耕除草，追施速效氮肥，注意倒春寒防护"
+      },
+      {
+        "stage": "春茶采摘期",
+        "duration": "25-40天",
+        "temp_range": "15-25℃",
+        "key_points": "兼顾采摘质量和留叶量",
+        "management": "分批适时采摘，采后及时补肥补水，促进新梢整齐"
+      },
+      {
+        "stage": "夏秋梢生长期",
+        "duration": "60-120天",
+        "temp_range": "22-30℃",
+        "key_points": "生长旺盛，病虫害压力增大",
+        "management": "加强遮阴保墒和通风修剪，重点防控茶小绿叶蝉、茶尺蠖和炭疽病"
+      },
+      {
+        "stage": "越冬养蓄期",
+        "duration": "30-60天",
+        "temp_range": "5-15℃",
+        "key_points": "积累营养，为来年春茶打基础",
+        "management": "施越冬基肥，清园修剪，培土防寒"
+      }
+    ],
+    "pest_diseases": {
+      "主要病害": [
+        {
+          "name": "茶炭疽病",
+          "condition": "高温高湿、通风不良",
+          "prevention": "修剪透光，及时清除病叶，发病初期喷施苯醚甲环唑或嘧菌酯"
+        },
+        {
+          "name": "茶饼病",
+          "condition": "低温高湿、嫩叶多",
+          "prevention": "降低郁闭度，萌芽期喷施波尔多液或铜制剂预防"
+        }
+      ],
+      "主要虫害": [
+        {
+          "name": "茶小绿叶蝉",
+          "stage": "夏秋梢期",
+          "prevention": "黄板监测诱杀，低龄若虫期喷施联苯菊酯或苦参碱"
+        },
+        {
+          "name": "茶尺蠖",
+          "stage": "夏秋季嫩梢期",
+          "prevention": "及时人工清除虫叶，幼虫初期用Bt制剂或甲维盐防控"
+        }
+      ]
+    },
+    "fertilizer_guide": "基肥：秋冬施有机肥1.5-2吨/亩；春茶前和每轮采后追施茶树专用肥或速效氮肥，搭配钾镁肥",
+    "water_guide": "干旱季节保持土层湿润，夏季高温时及时补水降温，雨季重视排水防根系缺氧"
+  },
+  "苹果": {
+    "scientific_name": "Malus domestica",
+    "suitable_regions": [
+      "东北",
+      "华北",
+      "西北",
+      "西南"
+    ],
+    "growth_stages": [
+      {
+        "stage": "萌芽-开花期",
+        "duration": "20-30天",
+        "temp_range": "12-22℃",
+        "key_points": "决定花量和坐果基础",
+        "management": "萌芽前清园，花前追肥，遇晚霜及时采取烟雾或灌水防霜"
+      },
+      {
+        "stage": "坐果-幼果期",
+        "duration": "20-35天",
+        "temp_range": "18-26℃",
+        "key_points": "坐果稳定和细胞分裂旺盛期",
+        "management": "及时疏果定果，补钙硼，防治蚜虫和轮纹病"
+      },
+      {
+        "stage": "果实膨大期",
+        "duration": "50-80天",
+        "temp_range": "22-30℃",
+        "key_points": "决定果个与品质，需水需钾量大",
+        "management": "行间生草保墒，追施高钾肥，雨后排水，注意防日灼"
+      },
+      {
+        "stage": "着色-成熟期",
+        "duration": "20-40天",
+        "temp_range": "15-25℃",
+        "key_points": "促进糖分积累和果面着色",
+        "management": "适度摘叶转果，控制氮肥和灌水，适期分批采收"
+      }
+    ],
+    "pest_diseases": {
+      "主要病害": [
+        {
+          "name": "苹果轮纹病",
+          "condition": "高温高湿、树势偏弱",
+          "prevention": "刮治病斑，加强树势，套袋前后喷施戊唑醇或嘧菌酯"
+        },
+        {
+          "name": "斑点落叶病",
+          "condition": "雨水偏多、树冠郁闭",
+          "prevention": "改善通风透光，发病初期喷施代森锰锌或苯醚甲环唑"
+        }
+      ],
+      "主要虫害": [
+        {
+          "name": "苹果蚜虫",
+          "stage": "萌芽-幼果期",
+          "prevention": "加强嫩梢监测，保护天敌，发生期喷施吡虫啉或噻虫嗪"
+        },
+        {
+          "name": "红蜘蛛",
+          "stage": "幼果-膨大期",
+          "prevention": "重点检查叶背，虫口上升时喷施乙螨唑或阿维菌素"
+        }
+      ]
+    },
+    "fertilizer_guide": "基肥：秋施腐熟有机肥2-4吨/亩；萌芽前、膨果期分别追施复合肥和高钾肥，并注意补钙补硼",
+    "water_guide": "萌芽开花期和膨果期保持稳定供水，雨季及时排涝，着色成熟期避免大水漫灌"
+  },
+  "甘蔗": {
+    "scientific_name": "Saccharum officinarum",
+    "suitable_regions": [
+      "华南",
+      "西南"
+    ],
+    "growth_stages": [
+      {
+        "stage": "种茎萌芽期",
+        "duration": "20-35天",
+        "temp_range": "20-28℃",
+        "key_points": "保全苗、促早发",
+        "management": "选健康种茎消毒后下种，浅沟覆土，苗前除草"
+      },
+      {
+        "stage": "分蘖期",
+        "duration": "30-45天",
+        "temp_range": "24-30℃",
+        "key_points": "形成有效茎数的关键阶段",
+        "management": "结合中耕培土追肥，保持土壤湿润，清沟防涝"
+      },
+      {
+        "stage": "伸长期",
+        "duration": "90-120天",
+        "temp_range": "26-34℃",
+        "key_points": "生长最快，决定产量",
+        "management": "重施攻茎肥，干旱时及时灌溉，重点防治螟虫和蚜虫"
+      },
+      {
+        "stage": "糖分积累-成熟期",
+        "duration": "45-60天",
+        "temp_range": "18-28℃",
+        "key_points": "促进糖分积累和茎秆成熟",
+        "management": "后期控氮增钾，减少大水大肥，适时砍收"
+      }
+    ],
+    "pest_diseases": {
+      "主要病害": [
+        {
+          "name": "甘蔗黑穗病",
+          "condition": "带菌种茎、连作田",
+          "prevention": "使用无病种茎，温汤或药剂浸种，拔除病株"
+        },
+        {
+          "name": "甘蔗赤腐病",
+          "condition": "高温高湿、机械伤口多",
+          "prevention": "健身栽培，减少损伤，发病地块及时清除病残体"
+        }
+      ],
+      "主要虫害": [
+        {
+          "name": "甘蔗螟虫",
+          "stage": "分蘖-伸长期",
+          "prevention": "成虫期灯诱或性诱，低龄幼虫期喷施氯虫苯甲酰胺"
+        },
+        {
+          "name": "甘蔗蚜虫",
+          "stage": "苗期-伸长期",
+          "prevention": "控制氮肥过量，虫口上升时喷施啶虫脒或吡蚜酮"
+        }
+      ]
+    },
+    "fertilizer_guide": "基肥：有机肥2-3吨/亩，复合肥20-25kg/亩；分蘖期和伸长期分次追施氮钾肥，后期偏重钾肥",
+    "water_guide": "萌芽期和伸长期需水量大，干旱时及时灌水，雨季及时排沟防积水烂根"
+  },
+  "棉花": {
+    "scientific_name": "Gossypium hirsutum",
+    "suitable_regions": [
+      "华北",
+      "西北",
+      "华中"
+    ],
+    "growth_stages": [
+      {
+        "stage": "播种-出苗期",
+        "duration": "8-15天",
+        "temp_range": "18-25℃",
+        "key_points": "苗全苗匀是后期稳产基础",
+        "management": "足墒播种，地膜覆盖保墒增温，苗期查苗补缺"
+      },
+      {
+        "stage": "现蕾期",
+        "duration": "20-30天",
+        "temp_range": "22-30℃",
+        "key_points": "营养生长与生殖生长并进",
+        "management": "中耕培土、化控稳长，合理追肥，防止徒长"
+      },
+      {
+        "stage": "开花结铃期",
+        "duration": "45-60天",
+        "temp_range": "25-32℃",
+        "key_points": "决定铃数和铃重的关键期",
+        "management": "重施花铃肥，遇旱及时滴灌，重点防治棉铃虫、红蜘蛛"
+      },
+      {
+        "stage": "吐絮成熟期",
+        "duration": "25-40天",
+        "temp_range": "20-28℃",
+        "key_points": "防止烂铃和早衰，提高吐絮集中度",
+        "management": "后期补钾防早衰，必要时化学催熟，分批采收"
+      }
+    ],
+    "pest_diseases": {
+      "主要病害": [
+        {
+          "name": "棉花枯萎病",
+          "condition": "连作地、土传病原积累",
+          "prevention": "轮作换茬，选抗病品种，加强有机肥和微生物菌剂应用"
+        },
+        {
+          "name": "棉花黄萎病",
+          "condition": "高温后转凉、田间湿度大",
+          "prevention": "培育壮苗，合理灌溉，发病地块减少偏施氮肥"
+        }
+      ],
+      "主要虫害": [
+        {
+          "name": "棉铃虫",
+          "stage": "蕾期-花铃期",
+          "prevention": "诱捕成虫，卵孵化初期喷施甲维盐或氯虫苯甲酰胺"
+        },
+        {
+          "name": "红蜘蛛",
+          "stage": "蕾期-吐絮期",
+          "prevention": "高温干旱时重点监测叶背，发生初期喷施阿维菌素或乙螨唑"
+        }
+      ]
+    },
+    "fertilizer_guide": "基肥：有机肥1.5-2吨/亩，复合肥20kg/亩左右；现蕾期轻追、花铃期重追，后期补施钾肥和叶面肥",
+    "water_guide": "苗期适度蹲苗，花铃期保持稳定供水，滴灌棉区注意少量多次，吐絮期避免大水"
+  },
+  "葡萄": {
+    "scientific_name": "Vitis vinifera",
+    "suitable_regions": [
+      "东北",
+      "华北",
+      "西北",
+      "西南"
+    ],
+    "growth_stages": [
+      {
+        "stage": "萌芽展叶期",
+        "duration": "20-30天",
+        "temp_range": "15-24℃",
+        "key_points": "整齐萌芽、培育强壮新梢",
+        "management": "出土上架后清园，萌芽前追肥灌水，及时抹芽定梢"
+      },
+      {
+        "stage": "开花-坐果期",
+        "duration": "20-30天",
+        "temp_range": "22-28℃",
+        "key_points": "直接影响坐果率和穗形",
+        "management": "花前控旺，合理整穗疏花，补硼补钙，注意避雨通风"
+      },
+      {
+        "stage": "果实膨大期",
+        "duration": "35-60天",
+        "temp_range": "25-32℃",
+        "key_points": "决定果粒大小和商品性",
+        "management": "适量追施高钾肥，保持稳定水分，套袋前重点防病"
+      },
+      {
+        "stage": "转色-成熟期",
+        "duration": "20-35天",
+        "temp_range": "18-28℃",
+        "key_points": "促进着色和糖分积累",
+        "management": "摘叶转果增光，控水防裂果，分批采收"
+      }
+    ],
+    "pest_diseases": {
+      "主要病害": [
+        {
+          "name": "葡萄霜霉病",
+          "condition": "持续降雨、高湿郁闭",
+          "prevention": "加强通风、清沟排水，发病前后喷施烯酰吗啉或代森锰锌"
+        },
+        {
+          "name": "葡萄白粉病",
+          "condition": "温暖干燥且枝叶密闭",
+          "prevention": "控制枝叶过密，幼果期喷施三唑类药剂防治"
+        }
+      ],
+      "主要虫害": [
+        {
+          "name": "叶蝉",
+          "stage": "新梢-膨果期",
+          "prevention": "黄板监测，发生初期喷施啶虫脒或噻虫嗪"
+        },
+        {
+          "name": "红蜘蛛",
+          "stage": "膨果-成熟期",
+          "prevention": "重点检查叶背，虫量上升时喷施阿维菌素或哒螨灵"
+        }
+      ]
+    },
+    "fertilizer_guide": "基肥：秋施腐熟有机肥2-3吨/亩；萌芽前补氮，膨果期追施高钾水溶肥，重视钙镁补充",
+    "water_guide": "萌芽期和膨果期保持土壤湿润，成熟期控制灌水量，避雨栽培区注意膜下滴灌和排湿"
+  },
+  "花生": {
+    "scientific_name": "Arachis hypogaea",
+    "suitable_regions": [
+      "华北",
+      "华东",
+      "华中",
+      "华南"
+    ],
+    "growth_stages": [
+      {
+        "stage": "播种-出苗期",
+        "duration": "7-12天",
+        "temp_range": "18-25℃",
+        "key_points": "保苗齐苗，防止烂种缺苗",
+        "management": "选用饱满种仁，药剂拌种，适墒播种，苗齐后及时查苗补缺"
+      },
+      {
+        "stage": "开花下针期",
+        "duration": "25-35天",
+        "temp_range": "22-30℃",
+        "key_points": "决定有效下针数",
+        "management": "中耕培土，补施钙硼肥，保持表土疏松湿润"
+      },
+      {
+        "stage": "结荚饱果期",
+        "duration": "35-50天",
+        "temp_range": "24-30℃",
+        "key_points": "荚果形成和籽仁充实关键期",
+        "management": "遇旱及时浇水，叶面补钾钙硼，重点防治叶斑病和夜蛾类害虫"
+      },
+      {
+        "stage": "成熟期",
+        "duration": "10-15天",
+        "temp_range": "20-26℃",
+        "key_points": "防止早收减产和晚收落果",
+        "management": "掌握适熟期及时收获，收后及时晾晒降水"
+      }
+    ],
+    "pest_diseases": {
+      "主要病害": [
+        {
+          "name": "花生叶斑病",
+          "condition": "中后期高温高湿",
+          "prevention": "合理密植，发病初期喷施苯醚甲环唑或代森锰锌"
+        },
+        {
+          "name": "花生茎腐病",
+          "condition": "连作地、排水不良",
+          "prevention": "轮作换茬，药剂拌种，及时清沟排水"
+        }
+      ],
+      "主要虫害": [
+        {
+          "name": "蛴螬",
+          "stage": "苗期-结荚期",
+          "prevention": "播前土壤处理，成虫期诱杀，发生重时沟施或穴施颗粒剂"
+        },
+        {
+          "name": "斜纹夜蛾",
+          "stage": "结荚饱果期",
+          "prevention": "低龄幼虫期喷施甲维盐或氯虫苯甲酰胺"
+        }
+      ]
+    },
+    "fertilizer_guide": "基肥：有机肥1.5-2吨/亩，复合肥15-20kg/亩；花针期补施石膏或钙肥，并叶面喷施硼肥",
+    "water_guide": "苗期不宜过湿，开花下针和结荚饱果期保持土壤湿润，雨后及时排水防烂果"
+  },
+  "青稞": {
+    "scientific_name": "Hordeum vulgare var. nudum",
+    "suitable_regions": [
+      "西北",
+      "西南"
+    ],
+    "growth_stages": [
+      {
+        "stage": "播种-出苗期",
+        "duration": "10-15天",
+        "temp_range": "8-15℃",
+        "key_points": "高海拔地区要抢墒抢温播种",
+        "management": "精选种子药剂拌种，浅播保墒，及时查苗保全苗"
+      },
+      {
+        "stage": "分蘖期",
+        "duration": "20-30天",
+        "temp_range": "10-18℃",
+        "key_points": "形成有效穗数关键阶段",
+        "management": "中耕松土，弱苗地块追施苗肥，防低温冷害"
+      },
+      {
+        "stage": "拔节-孕穗期",
+        "duration": "20-25天",
+        "temp_range": "15-20℃",
+        "key_points": "决定穗粒数和抗逆性",
+        "management": "视墒情灌水补肥，防倒伏，重点防治蚜虫和条纹病"
+      },
+      {
+        "stage": "抽穗-成熟期",
+        "duration": "25-35天",
+        "temp_range": "16-22℃",
+        "key_points": "灌浆充实，防霜冻和倒伏",
+        "management": "后期控氮增钾，注意防鸟、防早霜，适期收获"
+      }
+    ],
+    "pest_diseases": {
+      "主要病害": [
+        {
+          "name": "青稞黑穗病",
+          "condition": "带菌种子、高寒湿冷",
+          "prevention": "严格种子消毒和药剂拌种，选用抗病品种"
+        },
+        {
+          "name": "条纹病",
+          "condition": "低温高湿、带菌种子",
+          "prevention": "种子包衣处理，轮作倒茬，苗期及时拔除病株"
+        }
+      ],
+      "主要虫害": [
+        {
+          "name": "蚜虫",
+          "stage": "拔节-灌浆期",
+          "prevention": "加强田间监测，发生期喷施吡虫啉或啶虫脒"
+        },
+        {
+          "name": "粘虫",
+          "stage": "分蘖-抽穗期",
+          "prevention": "幼虫低龄期及时施药，可用甲维盐或高效氯氟氰菊酯"
+        }
+      ]
+    },
+    "fertilizer_guide": "基肥：有机肥1-1.5吨/亩，复合肥10-15kg/亩；分蘖期视苗情轻追氮肥，孕穗期补施钾肥",
+    "water_guide": "高寒旱作区以保墒为主，分蘖和孕穗期遇旱可补灌1-2次，避免后期过湿倒伏"
+  },
+  "水果": {
+    "scientific_name": "",
+    "suitable_regions": [
+      "华东",
+      "华中",
+      "华南",
+      "西南",
+      "西北",
+      "东北"
+    ],
+    "growth_stages": [
+      {
+        "stage": "萌芽展叶期",
+        "duration": "20-30天",
+        "temp_range": "12-22℃",
+        "key_points": "恢复树势、促梢整齐",
+        "management": "清园修剪，萌芽前后补施速效肥，预防倒春寒"
+      },
+      {
+        "stage": "开花坐果期",
+        "duration": "20-35天",
+        "temp_range": "18-28℃",
+        "key_points": "稳花稳果、防生理落果",
+        "management": "补硼补钙，合理疏花疏果，避免干旱和渍水"
+      },
+      {
+        "stage": "果实膨大期",
+        "duration": "40-90天",
+        "temp_range": "22-32℃",
+        "key_points": "决定果个与品质，病虫害高发",
+        "management": "高钾肥配合稳定灌溉，重视通风透光和病虫监测"
+      },
+      {
+        "stage": "转色成熟期",
+        "duration": "20-45天",
+        "temp_range": "15-28℃",
+        "key_points": "促进糖分积累与风味形成",
+        "management": "控水控氮、适度增光、防裂果与采前病害"
+      }
+    ],
+    "pest_diseases": {
+      "主要病害": [
+        {
+          "name": "炭疽病",
+          "condition": "高温高湿、果园郁闭",
+          "prevention": "修剪通风，雨前雨后喷施咪鲜胺或嘧菌酯"
+        },
+        {
+          "name": "根腐病",
+          "condition": "积水、排水不良",
+          "prevention": "高垄栽培，清沟排水，根际施用生物菌剂"
+        }
+      ],
+      "主要虫害": [
+        {
+          "name": "蚜虫",
+          "stage": "萌芽-幼果期",
+          "prevention": "加强嫩梢监测，保护天敌，发生期喷施低毒内吸性药剂"
+        },
+        {
+          "name": "红蜘蛛",
+          "stage": "膨果-成熟期",
+          "prevention": "叶背重点监测，虫量上升时及时防治"
+        }
+      ]
+    },
+    "fertilizer_guide": "基肥以腐熟有机肥为主，生长期按萌芽、坐果、膨果三个节点分次追施复合肥和高钾肥，注意补钙硼镁",
+    "water_guide": "花果期保持稳定供水，雨季及时排水，成熟期避免忽干忽湿导致裂果"
+  },
+  "中药材": {
+    "scientific_name": "",
+    "suitable_regions": [
+      "东北",
+      "华北",
+      "华中",
+      "华南",
+      "西南",
+      "西北"
+    ],
+    "growth_stages": [
+      {
+        "stage": "播种育苗期",
+        "duration": "10-25天",
+        "temp_range": "12-22℃",
+        "key_points": "种苗质量决定后期整齐度",
+        "management": "精选道地种苗，苗床消毒，保持苗床湿润通气"
+      },
+      {
+        "stage": "营养生长期",
+        "duration": "30-90天",
+        "temp_range": "18-28℃",
+        "key_points": "根、茎、叶快速生长，需稳水稳肥",
+        "management": "中耕除草，配施有机肥与复合肥，避免偏施氮肥"
+      },
+      {
+        "stage": "有效成分积累期",
+        "duration": "30-60天",
+        "temp_range": "20-28℃",
+        "key_points": "关系药材产量和品质",
+        "management": "保持适度干湿交替，补钾和微量元素，减少过度采摘和机械伤"
+      },
+      {
+        "stage": "采收期",
+        "duration": "10-20天",
+        "temp_range": "15-25℃",
+        "key_points": "按适熟期采收，避免雨天起收",
+        "management": "选择晴好天气采挖或采收，分级晾晒，防霉变"
+      }
+    ],
+    "pest_diseases": {
+      "主要病害": [
+        {
+          "name": "根腐病",
+          "condition": "连作、排水不良、土传病原积累",
+          "prevention": "轮作换茬，高垄栽培，土壤消毒并配合生物菌剂"
+        },
+        {
+          "name": "叶斑病",
+          "condition": "高温高湿、田间郁闭",
+          "prevention": "合理密植，及时摘除病叶，发病初期喷施代森锰锌"
+        }
+      ],
+      "主要虫害": [
+        {
+          "name": "蚜虫",
+          "stage": "苗期-生长期",
+          "prevention": "加强监测，保护天敌，发生期喷施苦参碱或啶虫脒"
+        },
+        {
+          "name": "地下害虫",
+          "stage": "苗期",
+          "prevention": "播种前土壤处理，诱饵诱杀，苗期及时查苗补苗"
+        }
+      ]
+    },
+    "fertilizer_guide": "以有机肥为主、化肥为辅，基肥足、追肥轻，注意磷钾肥和微量元素配合，避免单一高氮",
+    "water_guide": "多数药材忌渍水，生长期保持土壤见干见湿，雨后及时排水防烂根"
+  },
+  "水产": {
+    "scientific_name": "",
+    "suitable_regions": [
+      "华东",
+      "华中",
+      "华南",
+      "西南",
+      "东北"
+    ],
+    "growth_stages": [
+      {
+        "stage": "苗种投放期",
+        "duration": "7-15天",
+        "temp_range": "18-28℃",
+        "key_points": "苗种健康和水体稳定是养殖基础",
+        "management": "清塘消毒，检测水质，分批稳水后投苗"
+      },
+      {
+        "stage": "快速生长期",
+        "duration": "30-90天",
+        "temp_range": "22-32℃",
+        "key_points": "摄食旺盛，水质和溶氧管理最关键",
+        "management": "定时定量投喂，增氧机常态化巡检，控制氨氮和亚硝酸盐"
+      },
+      {
+        "stage": "高温高风险期",
+        "duration": "20-60天",
+        "temp_range": "28-34℃",
+        "key_points": "缺氧、应激和病害风险升高",
+        "management": "凌晨和闷热天气及时增氧，换水调水，减少过量投喂"
+      },
+      {
+        "stage": "收获期",
+        "duration": "10-20天",
+        "temp_range": "18-28℃",
+        "key_points": "稳定水质、防止起捕应激",
+        "management": "根据规格分批起捕，收获前减料停料，运输前做好抗应激处理"
+      }
+    ],
+    "pest_diseases": {
+      "主要病害": [
+        {
+          "name": "细菌性烂鳃病",
+          "condition": "高温、溶氧低、水质恶化",
+          "prevention": "强化增氧和改底，减少残饵，按规程使用消毒与微生态制剂"
+        },
+        {
+          "name": "肠炎病",
+          "condition": "高温暴食、水质波动大",
+          "prevention": "稳定投喂节奏，少量多餐，定期调水护肠"
+        }
+      ],
+      "主要虫害": [
+        {
+          "name": "寄生虫感染",
+          "stage": "高温季节",
+          "prevention": "定期镜检，分池管理，按规程处理寄生虫并加强水体消毒"
+        },
+        {
+          "name": "蓝藻暴发",
+          "stage": "盛夏高温期",
+          "prevention": "控制肥水强度，增氧换水，暴发前及时调水改底"
+        }
+      ]
+    },
+    "fertilizer_guide": "以肥水培藻或配合饲料营养管理为主，少量多次、避免一次性重肥，重视微生态制剂应用",
+    "water_guide": "保持溶氧充足和水色稳定，高温季节加强增氧和换水，暴雨后及时检测pH、氨氮和亚硝酸盐"
+  },
+  "烟草": {
+    "scientific_name": "Nicotiana tabacum",
+    "suitable_regions": [
+      "华中",
+      "西南",
+      "西北"
+    ],
+    "growth_stages": [
+      {
+        "stage": "育苗期",
+        "duration": "35-50天",
+        "temp_range": "18-25℃",
+        "key_points": "培育壮苗，防病防徒长",
+        "management": "基质育苗或漂浮育苗，严格控温控湿，预防猝倒病"
+      },
+      {
+        "stage": "移栽-还苗期",
+        "duration": "10-15天",
+        "temp_range": "18-28℃",
+        "key_points": "提高移栽成活率",
+        "management": "带水移栽，栽后查苗补缺，轻追提苗肥"
+      },
+      {
+        "stage": "旺长期",
+        "duration": "30-45天",
+        "temp_range": "22-30℃",
+        "key_points": "决定叶片数和叶面积",
+        "management": "中耕培土，分次追肥，合理打顶抹杈，防治蚜虫和病毒病"
+      },
+      {
+        "stage": "成熟采烤期",
+        "duration": "20-35天",
+        "temp_range": "20-28℃",
+        "key_points": "按成熟度采烤，保证叶片质量",
+        "management": "下部叶先熟先采，控制田间水分，采后及时编烟烘烤"
+      }
+    ],
+    "pest_diseases": {
+      "主要病害": [
+        {
+          "name": "烟草黑胫病",
+          "condition": "高温高湿、连作田",
+          "prevention": "轮作换茬，高垄栽培，发病初期药剂灌根"
+        },
+        {
+          "name": "烟草花叶病",
+          "condition": "蚜虫传播、农事接触传播",
+          "prevention": "培育无毒壮苗，打顶抹杈后及时消毒，压低蚜虫基数"
+        }
+      ],
+      "主要虫害": [
+        {
+          "name": "蚜虫",
+          "stage": "移栽后-成熟期",
+          "prevention": "黄板监测，发生期喷施吡虫啉或啶虫脒"
+        },
+        {
+          "name": "烟青虫",
+          "stage": "旺长期",
+          "prevention": "低龄幼虫期喷施甲维盐或苏云金杆菌制剂"
+        }
+      ]
+    },
+    "fertilizer_guide": "基肥：腐熟有机肥1.5-2吨/亩，烟草专用肥20-30kg/亩；团棵期与旺长期分次追施，后期偏重钾肥",
+    "water_guide": "还苗期保持湿润，旺长期稳定供水，成熟采烤前适度控水以利叶片成熟"
+  },
+  "冬小麦": {
+    "scientific_name": "Triticum aestivum",
+    "suitable_regions": [
+      "华北",
+      "西北",
+      "华东",
+      "华中",
+      "东北"
+    ],
+    "growth_stages": [
+      {
+        "stage": "播种-出苗期",
+        "duration": "7-10天",
+        "temp_range": "15-18℃",
+        "key_points": "足墒播种，播深3-5cm，保证全苗匀苗",
+        "management": "种子包衣或药剂拌种，防治地下害虫"
+      },
+      {
+        "stage": "分蘖-越冬期",
+        "duration": "40-50天",
+        "temp_range": "5-12℃",
+        "key_points": "冬前形成壮苗，保证足够的分蘖数",
+        "management": "冬前追施分蘖肥，浇越冬水，镇压保墒防冻"
+      },
+      {
+        "stage": "返青-拔节期",
+        "duration": "30-40天",
+        "temp_range": "8-15℃",
+        "key_points": "春季管理关键期，决定成穗数",
+        "management": "返青期追施尿素，拔节期控旺促壮，防治纹枯病"
+      },
+      {
+        "stage": "抽穗-开花期",
+        "duration": "15-20天",
+        "temp_range": "18-22℃",
+        "key_points": "决定穗粒数的关键期，需水需肥量最大",
+        "management": "浇抽穗扬花水，追施孕穗肥，防治赤霉病、蚜虫"
+      },
+      {
+        "stage": "灌浆-成熟期",
+        "duration": "30-35天",
+        "temp_range": "20-25℃",
+        "key_points": "决定千粒重，防止早衰和干热风",
+        "management": "叶面喷施磷酸二氢钾，浇灌浆水，防治干热风"
+      }
+    ],
+    "pest_diseases": {
+      "主要病害": [
+        {
+          "name": "赤霉病",
+          "condition": "抽穗扬花期遇连续阴雨",
+          "prevention": "见花打药，氰烯菌酯或戊唑醇，雨后补喷"
+        },
+        {
+          "name": "纹枯病",
+          "condition": "春季多雨高湿",
+          "prevention": "返青后喷施噻呋酰胺或苯甲·丙环唑"
+        },
+        {
+          "name": "锈病",
+          "condition": "春季温暖多雨",
+          "prevention": "选用抗病品种，三唑酮或戊唑醇防治"
+        },
+        {
+          "name": "白粉病",
+          "condition": "密度大、阴雨多",
+          "prevention": "合理密植，三唑类杀菌剂防治"
+        }
+      ],
+      "主要虫害": [
+        {
+          "name": "蚜虫",
+          "stage": "抽穗-灌浆期",
+          "prevention": "吡虫啉或啶虫脒，注意保护瓢虫等天敌"
+        },
+        {
+          "name": "红蜘蛛",
+          "stage": "返青-拔节期",
+          "prevention": "阿维菌素或哒螨灵"
+        },
+        {
+          "name": "吸浆虫",
+          "stage": "抽穗期",
+          "prevention": "土壤处理+成虫期喷施高效氯氰菊酯"
+        }
+      ]
+    },
+    "fertilizer_guide": "基肥：有机肥2-3吨/亩+复合肥30-40kg/亩；返青肥：尿素10-15kg/亩；孕穗肥：尿素5-8kg/亩+钾肥5kg/亩",
+    "water_guide": "底墒充足→冬灌越冬→返青水→拔节水→抽穗扬花水→灌浆水（视降雨）",
+    "alias_of": "小麦"
+  },
+  "春小麦": {
+    "scientific_name": "Triticum aestivum",
+    "suitable_regions": [
+      "华北",
+      "西北",
+      "华东",
+      "华中",
+      "东北"
+    ],
+    "growth_stages": [
+      {
+        "stage": "播种-出苗期",
+        "duration": "7-10天",
+        "temp_range": "15-18℃",
+        "key_points": "足墒播种，播深3-5cm，保证全苗匀苗",
+        "management": "种子包衣或药剂拌种，防治地下害虫"
+      },
+      {
+        "stage": "分蘖-越冬期",
+        "duration": "40-50天",
+        "temp_range": "5-12℃",
+        "key_points": "冬前形成壮苗，保证足够的分蘖数",
+        "management": "冬前追施分蘖肥，浇越冬水，镇压保墒防冻"
+      },
+      {
+        "stage": "返青-拔节期",
+        "duration": "30-40天",
+        "temp_range": "8-15℃",
+        "key_points": "春季管理关键期，决定成穗数",
+        "management": "返青期追施尿素，拔节期控旺促壮，防治纹枯病"
+      },
+      {
+        "stage": "抽穗-开花期",
+        "duration": "15-20天",
+        "temp_range": "18-22℃",
+        "key_points": "决定穗粒数的关键期，需水需肥量最大",
+        "management": "浇抽穗扬花水，追施孕穗肥，防治赤霉病、蚜虫"
+      },
+      {
+        "stage": "灌浆-成熟期",
+        "duration": "30-35天",
+        "temp_range": "20-25℃",
+        "key_points": "决定千粒重，防止早衰和干热风",
+        "management": "叶面喷施磷酸二氢钾，浇灌浆水，防治干热风"
+      }
+    ],
+    "pest_diseases": {
+      "主要病害": [
+        {
+          "name": "赤霉病",
+          "condition": "抽穗扬花期遇连续阴雨",
+          "prevention": "见花打药，氰烯菌酯或戊唑醇，雨后补喷"
+        },
+        {
+          "name": "纹枯病",
+          "condition": "春季多雨高湿",
+          "prevention": "返青后喷施噻呋酰胺或苯甲·丙环唑"
+        },
+        {
+          "name": "锈病",
+          "condition": "春季温暖多雨",
+          "prevention": "选用抗病品种，三唑酮或戊唑醇防治"
+        },
+        {
+          "name": "白粉病",
+          "condition": "密度大、阴雨多",
+          "prevention": "合理密植，三唑类杀菌剂防治"
+        }
+      ],
+      "主要虫害": [
+        {
+          "name": "蚜虫",
+          "stage": "抽穗-灌浆期",
+          "prevention": "吡虫啉或啶虫脒，注意保护瓢虫等天敌"
+        },
+        {
+          "name": "红蜘蛛",
+          "stage": "返青-拔节期",
+          "prevention": "阿维菌素或哒螨灵"
+        },
+        {
+          "name": "吸浆虫",
+          "stage": "抽穗期",
+          "prevention": "土壤处理+成虫期喷施高效氯氰菊酯"
+        }
+      ]
+    },
+    "fertilizer_guide": "基肥：有机肥2-3吨/亩+复合肥30-40kg/亩；返青肥：尿素10-15kg/亩；孕穗肥：尿素5-8kg/亩+钾肥5kg/亩",
+    "water_guide": "底墒充足→冬灌越冬→返青水→拔节水→抽穗扬花水→灌浆水（视降雨）",
+    "alias_of": "小麦"
+  },
+  "双季稻": {
+    "scientific_name": "Oryza sativa",
+    "suitable_regions": [
+      "华东",
+      "华中",
+      "华南",
+      "西南",
+      "东北"
+    ],
+    "growth_stages": [
+      {
+        "stage": "育秧期",
+        "duration": "25-35天",
+        "temp_range": "12-15℃",
+        "key_points": "培育壮秧是高产基础，秧龄30-35天",
+        "management": "保温育秧，防治绵腐病、立枯病，适期炼苗"
+      },
+      {
+        "stage": "移栽-返青期",
+        "duration": "5-7天",
+        "temp_range": "15-20℃",
+        "key_points": "浅水插秧，深水护苗，保证基本苗数",
+        "management": "移栽前施送嫁肥，栽后浅水勤灌，查苗补缺"
+      },
+      {
+        "stage": "分蘖期",
+        "duration": "20-30天",
+        "temp_range": "20-25℃",
+        "key_points": "争取有效分蘖，控制无效分蘖",
+        "management": "浅水灌溉促分蘖，够苗晒田控蘖，追施分蘖肥"
+      },
+      {
+        "stage": "拔节-孕穗期",
+        "duration": "15-20天",
+        "temp_range": "25-30℃",
+        "key_points": "幼穗分化期，对水肥需求最旺盛",
+        "management": "复水灌溉，重施穗肥，防治稻瘟病、纹枯病"
+      },
+      {
+        "stage": "抽穗-开花期",
+        "duration": "10-15天",
+        "temp_range": "25-30℃",
+        "key_points": "开花授粉期，遇低温或高温影响结实率",
+        "management": "水层灌溉，遇35℃以上高温加深水层降温"
+      },
+      {
+        "stage": "灌浆-成熟期",
+        "duration": "25-40天",
+        "temp_range": "22-28℃",
+        "key_points": "籽粒充实期，保证光合作用和物质转运",
+        "management": "干湿交替灌溉，追施粒肥，防治稻飞虱，适时收获"
+      }
+    ],
+    "pest_diseases": {
+      "主要病害": [
+        {
+          "name": "稻瘟病",
+          "condition": "阴雨高湿、偏施氮肥",
+          "prevention": "选用抗病品种，三环唑或稻瘟灵预防"
+        },
+        {
+          "name": "纹枯病",
+          "condition": "高温高湿、密植",
+          "prevention": "合理密植，晒田控蘖，苯甲·丙环唑防治"
+        },
+        {
+          "name": "稻曲病",
+          "condition": "抽穗期遇多雨",
+          "prevention": "破口前5-7天喷施戊唑醇或氟硅唑"
+        },
+        {
+          "name": "白叶枯病",
+          "condition": "台风暴雨后",
+          "prevention": "选用抗病品种，叶枯唑或噻菌铜防治"
+        }
+      ],
+      "主要虫害": [
+        {
+          "name": "稻飞虱",
+          "stage": "分蘖-灌浆期",
+          "prevention": "吡蚜酮或烯啶虫胺，注意田间水位管理"
+        },
+        {
+          "name": "二化螟",
+          "stage": "分蘖-孕穗期",
+          "prevention": "氯虫苯甲酰胺或阿维菌素"
+        },
+        {
+          "name": "稻纵卷叶螟",
+          "stage": "分蘖-抽穗期",
+          "prevention": "甲维盐或茚虫威，保护天敌"
+        }
+      ]
+    },
+    "fertilizer_guide": "基肥：有机肥2-3吨/亩+复合肥25-30kg/亩；分蘖肥：尿素10-12kg/亩；穗肥：尿素8-10kg/亩+钾肥8kg/亩",
+    "water_guide": "浅水插秧→薄水分蘖→够苗晒田→复水孕穗→干湿灌浆→落干收获",
+    "alias_of": "水稻"
+  },
+  "热带水果": {
+    "scientific_name": "",
+    "suitable_regions": [
+      "华东",
+      "华中",
+      "华南",
+      "西南",
+      "西北",
+      "东北"
+    ],
+    "growth_stages": [
+      {
+        "stage": "萌芽展叶期",
+        "duration": "20-30天",
+        "temp_range": "12-22℃",
+        "key_points": "恢复树势、促梢整齐",
+        "management": "清园修剪，萌芽前后补施速效肥，预防倒春寒"
+      },
+      {
+        "stage": "开花坐果期",
+        "duration": "20-35天",
+        "temp_range": "18-28℃",
+        "key_points": "稳花稳果、防生理落果",
+        "management": "补硼补钙，合理疏花疏果，避免干旱和渍水"
+      },
+      {
+        "stage": "果实膨大期",
+        "duration": "40-90天",
+        "temp_range": "22-32℃",
+        "key_points": "决定果个与品质，病虫害高发",
+        "management": "高钾肥配合稳定灌溉，重视通风透光和病虫监测"
+      },
+      {
+        "stage": "转色成熟期",
+        "duration": "20-45天",
+        "temp_range": "15-28℃",
+        "key_points": "促进糖分积累与风味形成",
+        "management": "控水控氮、适度增光、防裂果与采前病害"
+      }
+    ],
+    "pest_diseases": {
+      "主要病害": [
+        {
+          "name": "炭疽病",
+          "condition": "高温高湿、果园郁闭",
+          "prevention": "修剪通风，雨前雨后喷施咪鲜胺或嘧菌酯"
+        },
+        {
+          "name": "根腐病",
+          "condition": "积水、排水不良",
+          "prevention": "高垄栽培，清沟排水，根际施用生物菌剂"
+        }
+      ],
+      "主要虫害": [
+        {
+          "name": "蚜虫",
+          "stage": "萌芽-幼果期",
+          "prevention": "加强嫩梢监测，保护天敌，发生期喷施低毒内吸性药剂"
+        },
+        {
+          "name": "红蜘蛛",
+          "stage": "膨果-成熟期",
+          "prevention": "叶背重点监测，虫量上升时及时防治"
+        }
+      ]
+    },
+    "fertilizer_guide": "基肥以腐熟有机肥为主，生长期按萌芽、坐果、膨果三个节点分次追施复合肥和高钾肥，注意补钙硼镁",
+    "water_guide": "花果期保持稳定供水，雨季及时排水，成熟期避免忽干忽湿导致裂果",
+    "alias_of": "水果"
+  },
+  "香蕉": {
+    "scientific_name": "",
+    "suitable_regions": [
+      "华东",
+      "华中",
+      "华南",
+      "西南",
+      "西北",
+      "东北"
+    ],
+    "growth_stages": [
+      {
+        "stage": "萌芽展叶期",
+        "duration": "20-30天",
+        "temp_range": "12-22℃",
+        "key_points": "恢复树势、促梢整齐",
+        "management": "清园修剪，萌芽前后补施速效肥，预防倒春寒"
+      },
+      {
+        "stage": "开花坐果期",
+        "duration": "20-35天",
+        "temp_range": "18-28℃",
+        "key_points": "稳花稳果、防生理落果",
+        "management": "补硼补钙，合理疏花疏果，避免干旱和渍水"
+      },
+      {
+        "stage": "果实膨大期",
+        "duration": "40-90天",
+        "temp_range": "22-32℃",
+        "key_points": "决定果个与品质，病虫害高发",
+        "management": "高钾肥配合稳定灌溉，重视通风透光和病虫监测"
+      },
+      {
+        "stage": "转色成熟期",
+        "duration": "20-45天",
+        "temp_range": "15-28℃",
+        "key_points": "促进糖分积累与风味形成",
+        "management": "控水控氮、适度增光、防裂果与采前病害"
+      }
+    ],
+    "pest_diseases": {
+      "主要病害": [
+        {
+          "name": "炭疽病",
+          "condition": "高温高湿、果园郁闭",
+          "prevention": "修剪通风，雨前雨后喷施咪鲜胺或嘧菌酯"
+        },
+        {
+          "name": "根腐病",
+          "condition": "积水、排水不良",
+          "prevention": "高垄栽培，清沟排水，根际施用生物菌剂"
+        }
+      ],
+      "主要虫害": [
+        {
+          "name": "蚜虫",
+          "stage": "萌芽-幼果期",
+          "prevention": "加强嫩梢监测，保护天敌，发生期喷施低毒内吸性药剂"
+        },
+        {
+          "name": "红蜘蛛",
+          "stage": "膨果-成熟期",
+          "prevention": "叶背重点监测，虫量上升时及时防治"
+        }
+      ]
+    },
+    "fertilizer_guide": "基肥以腐熟有机肥为主，生长期按萌芽、坐果、膨果三个节点分次追施复合肥和高钾肥，注意补钙硼镁",
+    "water_guide": "花果期保持稳定供水，雨季及时排水，成熟期避免忽干忽湿导致裂果",
+    "alias_of": "水果"
+  },
+  "枸杞": {
+    "scientific_name": "",
+    "suitable_regions": [
+      "华东",
+      "华中",
+      "华南",
+      "西南",
+      "西北",
+      "东北"
+    ],
+    "growth_stages": [
+      {
+        "stage": "萌芽展叶期",
+        "duration": "20-30天",
+        "temp_range": "12-22℃",
+        "key_points": "恢复树势、促梢整齐",
+        "management": "清园修剪，萌芽前后补施速效肥，预防倒春寒"
+      },
+      {
+        "stage": "开花坐果期",
+        "duration": "20-35天",
+        "temp_range": "18-28℃",
+        "key_points": "稳花稳果、防生理落果",
+        "management": "补硼补钙，合理疏花疏果，避免干旱和渍水"
+      },
+      {
+        "stage": "果实膨大期",
+        "duration": "40-90天",
+        "temp_range": "22-32℃",
+        "key_points": "决定果个与品质，病虫害高发",
+        "management": "高钾肥配合稳定灌溉，重视通风透光和病虫监测"
+      },
+      {
+        "stage": "转色成熟期",
+        "duration": "20-45天",
+        "temp_range": "15-28℃",
+        "key_points": "促进糖分积累与风味形成",
+        "management": "控水控氮、适度增光、防裂果与采前病害"
+      }
+    ],
+    "pest_diseases": {
+      "主要病害": [
+        {
+          "name": "炭疽病",
+          "condition": "高温高湿、果园郁闭",
+          "prevention": "修剪通风，雨前雨后喷施咪鲜胺或嘧菌酯"
+        },
+        {
+          "name": "根腐病",
+          "condition": "积水、排水不良",
+          "prevention": "高垄栽培，清沟排水，根际施用生物菌剂"
+        }
+      ],
+      "主要虫害": [
+        {
+          "name": "蚜虫",
+          "stage": "萌芽-幼果期",
+          "prevention": "加强嫩梢监测，保护天敌，发生期喷施低毒内吸性药剂"
+        },
+        {
+          "name": "红蜘蛛",
+          "stage": "膨果-成熟期",
+          "prevention": "叶背重点监测，虫量上升时及时防治"
+        }
+      ]
+    },
+    "fertilizer_guide": "基肥以腐熟有机肥为主，生长期按萌芽、坐果、膨果三个节点分次追施复合肥和高钾肥，注意补钙硼镁",
+    "water_guide": "花果期保持稳定供水，雨季及时排水，成熟期避免忽干忽湿导致裂果",
+    "alias_of": "水果"
+  }
+}

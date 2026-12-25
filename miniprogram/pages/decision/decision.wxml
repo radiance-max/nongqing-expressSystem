@@ -1,0 +1,87 @@
+<!-- 智能决策页 -->
+<view class="page">
+  <!-- 加载 -->
+  <view wx:if="{{loading}}" class="loading-overlay">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">AI 决策生成中...</text>
+  </view>
+
+  <view wx:else>
+    <!-- 研判因子 -->
+    <view class="factors-grid">
+      <view class="factor-item">
+        <text class="fi-icon">🌤️</text>
+        <text class="fi-label">当前天气</text>
+        <text class="fi-value">{{factors.weather}}</text>
+      </view>
+      <view class="factor-item">
+        <text class="fi-icon">⚠️</text>
+        <text class="fi-label">气象风险</text>
+        <text class="fi-value risk-{{factors.weatherRiskLevel}}">{{factors.weatherRisk}}</text>
+      </view>
+      <view class="factor-item">
+        <text class="fi-icon">🐛</text>
+        <text class="fi-label">病虫害风险</text>
+        <text class="fi-value risk-{{factors.pestRiskLevel}}">{{factors.pestRisk}}</text>
+      </view>
+      <view class="factor-item">
+        <text class="fi-icon">💰</text>
+        <text class="fi-label">资金基线</text>
+        <text class="fi-value">{{factors.funding}}</text>
+      </view>
+      <view class="factor-item">
+        <text class="fi-icon">📋</text>
+        <text class="fi-label">政策补贴</text>
+        <text class="fi-value">{{factors.subsidy}}</text>
+      </view>
+    </view>
+
+    <!-- 方案 -->
+    <view class="plan-list">
+      <view class="plan-card {{item.recommended ? 'recommended' : ''}}" wx:for="{{plans}}" wx:key="id" wx:for-item="item">
+        <view class="plan-header">
+          <text class="plan-name">{{item.name}}</text>
+        </view>
+        <text class="plan-desc">{{item.strategy}}</text>
+        <view class="plan-metrics">
+          <view class="pm-item">
+            <text class="pm-label">💰 投入</text>
+            <text class="pm-value">{{item.cost}}</text>
+          </view>
+          <view class="pm-item">
+            <text class="pm-label">📈 保产率</text>
+            <text class="pm-value">{{item.yield}}</text>
+          </view>
+          <view class="pm-item">
+            <text class="pm-label">⚠️ 风险</text>
+            <text class="pm-value" style="color:{{item.riskColor}}">{{item.risk}}</text>
+          </view>
+        </view>
+        <view class="plan-pros-cons" wx:if="{{item.pros.length || item.cons.length}}">
+          <view class="pc-box pros" wx:if="{{item.pros.length}}">
+            <text class="pc-title">✅ 优势</text>
+            <text class="pc-text" wx:for="{{item.pros}}" wx:for-item="t">· {{t}}</text>
+          </view>
+          <view class="pc-box cons" wx:if="{{item.cons.length}}">
+            <text class="pc-title">⚠️ 劣势</text>
+            <text class="pc-text" wx:for="{{item.cons}}" wx:for-item="t">· {{t}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 推荐 -->
+    <view wx:if="{{recommendation}}" class="rec-card">
+      <text class="rec-name">⭐ 推荐：{{recommendation.plan_name}}</text>
+      <text class="rec-reason">{{recommendation.reason}}</text>
+      <text class="rec-conditions" wx:if="{{recommendation.conditions}}">📋 {{recommendation.conditions}}</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!plans || !plans.length}}">
+      <view class="icon">🧠</view>
+      <view class="text">暂无决策数据</view>
+      <button class="btn-primary" style="margin:20px auto 0;width:200px;" bindtap="refreshDecision">🔄 刷新</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,30 @@
+{
+  "city": "兰州",
+  "date": "2026-02-11 11:41",
+  "update_time": "2026-02-11T11:30:00+08:00",
+  "realtime": {
+    "weather": "晴",
+    "temperature": "2℃",
+    "weather_code": "0"
+  },
+  "7d_forecast": [
+    {
+      "date": "2026-02-11",
+      "weather_day": "晴",
+      "weather_night": "多云",
+      "temp_range": "-3~10℃"
+    },
+    {
+      "date": "2026-02-12",
+      "weather_day": "多云",
+      "weather_night": "晴",
+      "temp_range": "-6~10℃"
+    },
+    {
+      "date": "2026-02-13",
+      "weather_day": "晴",
+      "weather_night": "晴",
+      "temp_range": "-2~16℃"
+    }
+  ]
+}

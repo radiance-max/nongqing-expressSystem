@@ -1,0 +1,92 @@
+/** 天气页样式 **/
+.page { padding: 0 0 30px; }
+
+/* ===== 英雄区 ===== */
+.hero-card {
+  margin: 0 0 20px;
+  padding: 40px 28px 32px;
+  text-align: center;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.hero-card::before {
+  content: ''; position: absolute;
+  top: -40%; right: -20%;
+  width: 240px; height: 240px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 50%;
+}
+.hero-card::after {
+  content: ''; position: absolute;
+  bottom: -30%; left: -15%;
+  width: 180px; height: 180px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 50%;
+}
+.hero-city { font-size: 18px; font-weight: 500; opacity: 0.85; display: block; position: relative; z-index: 1; }
+.hero-icon { font-size: 72px; display: block; margin: 4px 0 2px; position: relative; z-index: 1; }
+.hero-temp {
+  font-size: 72px; font-weight: 800;
+  display: block; line-height: 1.1;
+  letter-spacing: -3px;
+  position: relative; z-index: 1;
+  text-shadow: 0 4px 30px rgba(0,0,0,0.1);
+}
+.hero-temp-unit { font-size: 28px; font-weight: 400; opacity: 0.6; }
+.hero-weather { font-size: 20px; display: block; margin: 4px 0 14px; position: relative; z-index: 1; font-weight: 500; }
+.hero-details {
+  display: flex; justify-content: center; gap: 28px;
+  position: relative; z-index: 1;
+}
+.hero-detail-item { text-align: center; }
+.hero-detail-item .hd-label { font-size: 11px; opacity: 0.6; display: block; }
+.hero-detail-item .hd-value { font-size: 16px; font-weight: 700; display: block; margin-top: 2px; }
+.hero-update { font-size: 11px; opacity: 0.5; display: block; margin-top: 14px; position: relative; z-index: 1; }
+
+/* ===== 预报 ===== */
+.forecast-list { display: flex; flex-direction: column; gap: 4px; }
+.forecast-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 6px;
+  border-radius: 12px;
+  transition: background 0.2s;
+  min-width: 0;
+}
+.forecast-item:active { background: #f5f7fa; }
+.forecast-item.today { background: rgba(27,94,42,0.03); }
+.fc-date-group { width: 54px; flex-shrink: 0; text-align: center; }
+.fc-weekday { font-size: 15px; font-weight: 700; color: #1a1a2e; display: block; }
+.fc-date { font-size: 10px; color: #999; display: block; margin-top: 1px; }
+.fc-weather { width: 28px; font-size: 18px; text-align: center; flex-shrink: 0; }
+.fc-temp-bar {
+  flex: 1; height: 8px;
+  background: linear-gradient(90deg, #f0f2f5, #e8ecf1);
+  border-radius: 4px; position: relative; overflow: hidden;
+  min-width: 30px;
+}
+.fc-bar { position: absolute; top: 0; height: 100%; border-radius: 4px; }
+.fc-temps {
+  width: 64px; display: flex; justify-content: space-between;
+  flex-shrink: 0; font-size: 12px; gap: 4px;
+}
+.fc-temp-low { color: #888; flex-shrink: 0; }
+.fc-temp-high { color: #e74c3c; font-weight: 700; flex-shrink: 0; }
+.fc-precip { width: 50px; font-size: 10px; color: #5dade2; text-align: right; flex-shrink: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ===== 详情网格 ===== */
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.detail-item {
+  background: #f8f9fa; border-radius: 14px;
+  padding: 16px 12px; text-align: center; min-width: 0;
+}
+.detail-item .dl-label { font-size: 11px; color: #999; display: block; margin-bottom: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.detail-item .dl-value { font-size: 22px; font-weight: 700; color: #333; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ===== 农事建议 ===== */
+.tip-card {
+  background: linear-gradient(135deg, #f0faf3, #e8f5e9, #f0faf3);
+  border-radius: 14px;
+  padding: 18px;
+}
+.tip-text { font-size: 14px; color: #2e4a3a; line-height: 2; letter-spacing: 0.3px; word-break: break-all; }

@@ -1,0 +1,30 @@
+{
+  "city": "北京",
+  "date": "2026-02-13 12:38",
+  "update_time": "2026-02-13T12:24:09+08:00",
+  "realtime": {
+    "weather": "晴",
+    "temperature": "14℃",
+    "weather_code": "0"
+  },
+  "7d_forecast": [
+    {
+      "date": "2026-02-13",
+      "weather_day": "晴",
+      "weather_night": "晴",
+      "temp_range": "-1~15℃"
+    },
+    {
+      "date": "2026-02-14",
+      "weather_day": "多云",
+      "weather_night": "多云",
+      "temp_range": "-1~14℃"
+    },
+    {
+      "date": "2026-02-15",
+      "weather_day": "晴",
+      "weather_night": "晴",
+      "temp_range": "-3~6℃"
+    }
+  ]
+}

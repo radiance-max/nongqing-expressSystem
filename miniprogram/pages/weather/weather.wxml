@@ -1,0 +1,90 @@
+<!-- 天气详情页 -->
+<view class="page">
+  <!-- 英雄区 -->
+  <view class="hero-card" style="background:linear-gradient(145deg,{{gradientStart}} 0%,{{gradientEnd}} 100%);">
+    <text class="hero-city">📍 {{city}}</text>
+    <text class="hero-icon">{{weatherIcon}}</text>
+    <text class="hero-temp">{{currentTemp}}<text class="hero-temp-unit" wx:if="{{currentTemp.indexOf('℃') === -1}}">℃</text></text>
+    <text class="hero-weather">{{currentWeather}}</text>
+    <view class="hero-details">
+      <view class="hero-detail-item">
+        <text class="hd-label">最高温</text>
+        <text class="hd-value">{{todayHigh}}℃</text>
+      </view>
+      <view class="hero-detail-item">
+        <text class="hd-label">最低温</text>
+        <text class="hd-value">{{todayLow}}℃</text>
+      </view>
+      <view class="hero-detail-item" wx:if="{{todayPrecip > 0}}">
+        <text class="hd-label">降水量</text>
+        <text class="hd-value">{{todayPrecip}}mm</text>
+      </view>
+      <view class="hero-detail-item" wx:if="{{windSpeed}}">
+        <text class="hd-label">风速</text>
+        <text class="hd-value">{{windSpeed}}km/h</text>
+      </view>
+    </view>
+    <text class="hero-update">🕐 更新于 {{updateTime}}</text>
+  </view>
+
+  <!-- 加载 -->
+  <view wx:if="{{loading}}" class="loading-overlay">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载天气数据...</text>
+  </view>
+
+  <view wx:else>
+    <!-- 7天预报 -->
+    <view class="card">
+      <view class="card-title">📅 未来7天预报</view>
+      <view class="forecast-list">
+        <view class="forecast-item {{item.isToday ? 'today' : ''}}" wx:for="{{forecast}}" wx:key="date">
+          <view class="fc-date-group">
+            <text class="fc-weekday">{{item.weekday}}</text>
+            <text class="fc-date">{{item.date}}</text>
+          </view>
+          <text class="fc-weather">{{item.icon}}</text>
+          <view class="fc-temp-bar">
+            <view class="fc-bar" style="left:{{item.barLeft}}%;width:{{item.barWidth}}%;background:linear-gradient(90deg,#3498db,#e74c3c);"></view>
+          </view>
+          <view class="fc-temps">
+            <text class="fc-temp-low">{{item.low}}°</text>
+            <text class="fc-temp-high">{{item.high}}°</text>
+          </view>
+          <text class="fc-precip" wx:if="{{item.precip > 0}}">{{item.precip}}mm</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 详情 -->
+    <view class="card">
+      <view class="card-title">🌡️ 天气详情</view>
+      <view class="detail-grid">
+        <view class="detail-item">
+          <text class="dl-label">🌡️ 最高温</text>
+          <text class="dl-value num-high">{{todayHigh}}℃</text>
+        </view>
+        <view class="detail-item">
+          <text class="dl-label">❄️ 最低温</text>
+          <text class="dl-value num-low">{{todayLow}}℃</text>
+        </view>
+        <view class="detail-item">
+          <text class="dl-label">🌧️ 降水量</text>
+          <text class="dl-value num-blue">{{todayPrecip}}mm</text>
+        </view>
+        <view class="detail-item">
+          <text class="dl-label">📡 数据来源</text>
+          <text class="dl-value" style="font-size:14px;font-weight:500;">{{dataSource}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 农事建议 -->
+    <view class="card" style="margin-bottom:30px;" wx:if="{{agriTip}}">
+      <view class="card-title">🌾 今日农事建议</view>
+      <view class="tip-card">
+        <text class="tip-text">{{agriTip}}</text>
+      </view>
+    </view>
+  </view>
+</view>
